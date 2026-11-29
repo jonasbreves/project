@@ -35,6 +35,8 @@
   @keyframes fade { from { opacity:0; transform:translateY(6px);} to { opacity:1; transform:none; } }
   input[type=date]::-webkit-calendar-picker-indicator { filter: invert(1); }
   .gray { filter: grayscale(1); }
+  .noscroll::-webkit-scrollbar { display:none; }
+  .noscroll { scrollbar-width:none; }
 </style>
 </head>
 <body class="min-h-screen">
@@ -82,6 +84,9 @@ const S = {
   goals: [], pv: 'me', px: null, nudges: [], modal: null,
   cool: 0, started: false, poll: null,
   filter: 'all', tasks: null, tdate: null, eg: null, orph: {}, prize: '',
+  // categorias da aba Hoje
+  cats: [], catsOk: false, mcat: null,
+  gopen: { couple: false, mine: false },
   // semana real / resumo / conquistas
   results: [], ach: [], astats: null, sw: null,
   extrasOk: false, achBusy: false, settledFor: null
@@ -134,6 +139,44 @@ const dow = s => parseD(s).getDay();
 const scheduled = (uid, date) => activeHabits(uid).filter(h => (h.days_of_week || ALL_DAYS).includes(dow(date)));
 const habDay = h => h.created_at ? ymd(new Date(h.created_at)) : '0000-00-00';
 
+// ----------------------- CATEGORIAS -----------------------
+// Se a migração SQL ainda não foi rodada, cai para as duas categorias fixas antigas.
+const LEGACY_CATS = [
+  { id: '__habit',   name: 'Hábitos Diários', emoji: '🌱', is_workout: false, position: 0 },
+  { id: '__workout', name: 'Treinos',         emoji: '💪', is_workout: true,  position: 1 }
+];
+const viewCats = () => S.catsOk ? S.cats : LEGACY_CATS;
+// categoria de um item: pelo category_id; senão, a primeira categoria do mesmo tipo (treino/hábito)
+function catOf(it) {
+  const cs = viewCats();
+  return cs.find(c => c.id === it.cat) || cs.find(c => c.is_workout === (it.category === 'workout')) || cs[0];
+}
+const catKind = c => c.is_workout ? 'workout' : 'habit';
+
+async function loadCats() {
+  const { data, error } = await sb.from('categories').select('*').eq('user_id', S.uid).order('position').order('created_at');
+  if (error) { S.catsOk = false; S.cats = []; console.warn('Tabela categories indisponível. Rode migracao-categorias.sql.', error); return; }
+  S.catsOk = true;
+  S.cats = data || [];
+}
+// usuário sem nenhuma categoria (ex.: criado antes da migração): cria as duas padrão e vincula os hábitos
+async function ensureCats() {
+  if (!S.catsOk || S.cats.length) return;
+  const { data, error } = await sb.from('categories').insert([
+    { user_id: S.uid, name: 'Hábitos Diários', emoji: '🌱', is_workout: false, position: 0 },
+    { user_id: S.uid, name: 'Treinos', emoji: '💪', is_workout: true, position: 1 }
+  ]).select();
+  if (error) { S.catsOk = false; return; }
+  S.cats = data.sort((a, b) => a.position - b.position);
+  const hab = S.cats.find(c => !c.is_workout), wk = S.cats.find(c => c.is_workout);
+  const r = await Promise.all([
+    sb.from('habits').update({ category_id: hab.id }).eq('user_id', S.uid).eq('category', 'habit').is('category_id', null),
+    sb.from('habits').update({ category_id: wk.id }).eq('user_id', S.uid).eq('category', 'workout').is('category_id', null)
+  ]);
+  if (r.some(x => x.error)) { S.catsOk = false; return; }
+  S.habits.forEach(h => { if (h.user_id === S.uid && !h.category_id) h.category_id = h.category === 'workout' ? wk.id : hab.id; });
+}
+
 // logs órfãos (hábito excluído): snapshot guardado em habit_logs
 let orphSeq = 0;
 function addOrphan(o) { (S.orph[o.user_id + '|' + o.log_date] ||= []).push(o); }
@@ -148,13 +191,13 @@ function dayItems(uid, date) {
     const dn = S.done.has(h.id + '|' + date);
     if (past && habDay(h) > date && !dn) continue; // hábito criado depois do dia: não penaliza
     seen.add(h.id);
-    items.push({ id: h.id, title: h.title, category: h.category, done: dn });
+    items.push({ id: h.id, title: h.title, category: h.category, cat: h.category_id, done: dn });
   }
   if (past) {
     for (const h of S.habits) {
       if (h.user_id === uid && !seen.has(h.id) && S.done.has(h.id + '|' + date)) {
         seen.add(h.id);
-        items.push({ id: h.id, title: h.title, category: h.category, done: true });
+        items.push({ id: h.id, title: h.title, category: h.category, cat: h.category_id, done: true });
       }
     }
     for (const o of (S.orph[uid + '|' + date] || [])) {
@@ -591,6 +634,7 @@ sb.auth.onAuthStateChange((ev, session) => {
 function stopApp() {
   S.uid = null; S.started = false;
   S.results = []; S.ach = []; S.astats = null; S.extrasOk = false; S.settledFor = null;
+  S.cats = []; S.catsOk = false; S.filter = 'all';
   clearInterval(S.poll);
   $('app').classList.add('hidden');
   $('login').classList.remove('hidden');
@@ -644,6 +688,8 @@ async function loadAll() {
     if (data) S.profiles.push(data);
   }
   S.habits = hb.data || [];
+  await loadCats();
+  await ensureCats();
   S.done = new Set(lg.filter(r => r.habit_id).map(r => r.habit_id + '|' + r.log_date));
   S.orph = {};
   lg.filter(r => !r.habit_id).forEach(r => addOrphan({ user_id: r.user_id, log_date: r.log_date, title: r.habit_title, category: r.habit_category }));
@@ -733,8 +779,11 @@ function render() {
 // ----------------------- ABA HOJE -----------------------
 function vToday() {
   const hs = dayItems(S.uid, S.date);
-  const hab = hs.filter(h => h.category !== 'workout');
-  const wk = hs.filter(h => h.category === 'workout');
+  const cats = viewCats();
+  if (S.filter !== 'all' && !cats.some(c => c.id === S.filter)) S.filter = 'all';
+  const groups = cats.map(c => ({ c, items: hs.filter(i => catOf(i).id === c.id) }));
+  // em "Tudo" esconde categorias sem nada no dia; ao filtrar, mostra a escolhida mesmo vazia
+  const shown = groups.filter(g => S.filter === 'all' ? g.items.length : g.c.id === S.filter);
   const dn = hs.filter(h => h.done).length;
   const pct = hs.length ? Math.round(dn / hs.length * 100) : 0;
   const isT = S.date === today();
@@ -750,13 +799,16 @@ function vToday() {
       <span class="flex-1 ${on ? 'text-neutral-400 line-through decoration-neutral-600' : ''}">${esc(h.title)}</span>
     </button>`;
   };
-  const section = (title, arr, emoji) => `
+  const section = g => {
+    const d = g.items.filter(i => i.done).length;
+    return `
     <section>
-      <h2 class="text-xs uppercase tracking-wider text-neutral-500 font-semibold mb-2">${emoji} ${title}</h2>
-      <div class="space-y-2">${arr.length ? arr.map(item).join('') : '<div class="card px-4 py-4 text-sm text-neutral-500">Nada programado para este dia. Use “Gerenciar” para ajustar.</div>'}</div>
+      <h2 class="text-xs uppercase tracking-wider text-neutral-500 font-semibold mb-2">${esc(g.c.emoji || '')} ${esc(g.c.name)}${g.items.length ? ` <span class="normal-case tracking-normal text-neutral-600">· ${d}/${g.items.length}</span>` : ''}</h2>
+      <div class="space-y-2">${g.items.length ? g.items.map(item).join('') : '<div class="card px-4 py-4 text-sm text-neutral-500">Nada programado nesta categoria para este dia. Use “Gerenciar” para ajustar.</div>'}</div>
     </section>`;
-  const pills = [['all', 'Tudo'], ['habit', 'Hábitos'], ['workout', 'Treinos']].map(([k, l]) =>
-    `<button onclick="setFilter('${k}')" class="px-3.5 py-1.5 rounded-full text-xs font-semibold border transition ${S.filter === k ? 'bg-emerald-500 text-black border-emerald-500' : 'bg-[#141414] text-neutral-400 border-[#262626]'}">${l}</button>`).join('');
+  };
+  const pills = [['all', 'Tudo'], ...cats.map(c => [c.id, ((c.emoji || '') + ' ' + c.name).trim()])].map(([k, l]) =>
+    `<button onclick="setFilter('${k}')" class="flex-none whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-semibold border transition ${S.filter === k ? 'bg-emerald-500 text-black border-emerald-500' : 'bg-[#141414] text-neutral-400 border-[#262626]'}">${esc(l)}</button>`).join('');
   return `
   <div class="space-y-5">
     <div class="flex items-center justify-between gap-2">
@@ -787,12 +839,11 @@ function vToday() {
       </div>
     </div>
 
-    <div class="flex gap-2">${pills}</div>
+    <div class="flex gap-2 overflow-x-auto noscroll -mx-4 px-4">${pills}</div>
 
-    ${S.filter !== 'workout' ? section('Hábitos Diários', hab, '🌱') : ''}
-    ${S.filter !== 'habit' ? section('Treinos', wk, '💪') : ''}
+    ${shown.length ? shown.map(section).join('') : '<div class="card px-4 py-4 text-sm text-neutral-500">Nada programado para este dia. Use “Gerenciar” para ajustar.</div>'}
 
-    <button onclick="openModal('manage')" class="btn-ghost w-full">+ Gerenciar Hábitos/Treinos</button>
+    <button onclick="openModal('manage')" class="btn-ghost w-full">+ Gerenciar Categorias/Hábitos</button>
   </div>`;
 }
 
@@ -960,7 +1011,7 @@ async function deleteTask(id) {
 }
 
 
-// ----------------------- MODAIS (gerenciar hábitos, meta, resumo) -----------------------
+// ----------------------- MODAIS (gerenciar categorias/hábitos, meta, resumo) -----------------------
 function openModal(m) { S.modal = m; renderModal(); }
 function closeModal() { S.modal = null; S.eg = null; renderModal(); }
 function openGoal(id) { S.eg = id || null; openModal('goal'); }
@@ -975,24 +1026,52 @@ function renderModal() {
   let inner = '';
   if (S.modal === 'manage') {
     const mine = S.habits.filter(h => h.user_id === S.uid);
+    const cats = viewCats();
+    const catOpts = sel => cats.map(c => `<option value="${c.id}" ${c.id === sel ? 'selected' : ''}>${esc(((c.emoji || '') + ' ' + c.name).trim())}</option>`).join('');
+    const newCat = (cats.find(c => c.id === S.mcat) || cats[0]).id;
+
+    const catsHTML = S.catsOk ? `
+      <h4 class="text-xs uppercase tracking-wider text-neutral-500 font-semibold mb-2">Categorias</h4>
+      <div class="space-y-2 mb-3">
+        ${cats.map((c, i) => `
+          <div class="flex items-center gap-1.5">
+            <input class="inp !w-12 !px-1 text-center" value="${esc(c.emoji)}" maxlength="4" onchange="editCat('${c.id}','emoji',this.value)">
+            <input class="inp flex-1 min-w-0" value="${esc(c.name)}" maxlength="30" onchange="editCat('${c.id}','name',this.value)">
+            <button onclick="toggleCatWorkout('${c.id}')" title="Conta como treino" class="btn-ghost text-sm !px-2 ${c.is_workout ? '!border-emerald-500' : 'opacity-40 gray'}">💪</button>
+            <button onclick="moveCat('${c.id}',-1)" class="text-neutral-500 text-sm px-1 ${i === 0 ? 'opacity-20' : ''}">▲</button>
+            <button onclick="moveCat('${c.id}',1)" class="text-neutral-500 text-sm px-1 ${i === cats.length - 1 ? 'opacity-20' : ''}">▼</button>
+            <button onclick="deleteCat('${c.id}')" class="text-neutral-600 text-lg leading-none px-1">🗑</button>
+          </div>`).join('')}
+      </div>
+      <div class="flex gap-1.5 mb-1">
+        <input id="cEmoji" class="inp !w-12 !px-1 text-center" value="📌" maxlength="4">
+        <input id="cName" class="inp flex-1 min-w-0" placeholder="Nova categoria (ex: Estudos)" maxlength="30">
+        <button onclick="addCat()" class="btn">+</button>
+      </div>
+      <p class="text-[11px] text-neutral-600 mb-5">💪 aceso = os itens da categoria contam como treino no ranking e nas conquistas.</p>`
+      : `<div class="card px-4 py-3 text-sm text-neutral-400 mb-5">Para criar e editar categorias, rode a migração SQL <code>migracao-categorias.sql</code> no Supabase e recarregue o app.</div>`;
+
     inner = `
-      <h3 class="text-lg font-bold mb-3">Gerenciar Hábitos/Treinos</h3>
-      <div class="flex gap-2 mb-4">
-        <input id="mTitle" class="inp flex-1" placeholder="Novo item" maxlength="60">
-        <select id="mCat" class="inp !w-auto"><option value="habit">Hábito</option><option value="workout">Treino</option></select>
+      <h3 class="text-lg font-bold mb-4">Gerenciar</h3>
+      ${catsHTML}
+      <h4 class="text-xs uppercase tracking-wider text-neutral-500 font-semibold mb-2">Hábitos e treinos</h4>
+      <div class="flex gap-1.5 mb-4">
+        <input id="mTitle" class="inp flex-1 min-w-0" placeholder="Novo item" maxlength="60">
+        <select id="mCat" onchange="S.mcat=this.value" class="inp !w-auto !px-2 max-w-[120px]">${catOpts(newCat)}</select>
         <button onclick="addHabit()" class="btn">+</button>
       </div>
       <div class="space-y-3">
         ${mine.length ? mine.map(h => {
           const ds = h.days_of_week || ALL_DAYS;
+          const hc = catOf({ cat: h.category_id, category: h.category });
           return `
           <div class="space-y-1.5 pb-3 border-b border-[#1f1f1f] ${h.active ? '' : 'opacity-50'}">
             <div class="flex items-center gap-2">
               <input class="inp flex-1" value="${esc(h.title)}" maxlength="60" onchange="renameHabit('${h.id}', this.value)">
-              <span class="text-xs text-neutral-500 w-8 text-center">${h.category === 'workout' ? '💪' : '🌱'}</span>
               <button onclick="toggleActive('${h.id}')" class="btn-ghost text-xs !px-3">${h.active ? 'Desativar' : 'Ativar'}</button>
               <button onclick="deleteHabit('${h.id}')" class="text-neutral-600 text-lg leading-none px-1">🗑</button>
             </div>
+            <select onchange="setHabitCat('${h.id}', this.value)" class="inp !py-1.5 !text-sm">${catOpts(hc.id)}</select>
             <div class="flex gap-1.5">
               ${DL.map((l, i) => `<button onclick="toggleDay('${h.id}', ${i})" class="w-8 h-8 rounded-full text-xs font-bold border ${ds.includes(i) ? 'bg-emerald-500 text-black border-emerald-500' : 'bg-[#0A0A0A] text-neutral-500 border-[#262626]'}">${l}</button>`).join('')}
             </div>
@@ -1030,13 +1109,114 @@ function renderModal() {
   if (wasOpen) { const b = $('modalBody'); if (b) b.scrollTop = keepScroll; }
 }
 
+// ----- categorias: criar / editar / reordenar / excluir -----
+async function addCat() {
+  const name = $('cName').value.trim();
+  if (!name) return;
+  if (S.cats.length >= 12) return toast('Limite de 12 categorias.', true);
+  const emoji = $('cEmoji').value.trim() || '📌';
+  const position = S.cats.reduce((mx, c) => Math.max(mx, c.position), -1) + 1;
+  const { data, error } = await sb.from('categories').insert({ user_id: S.uid, name, emoji, is_workout: false, position }).select().single();
+  if (error) return toast('Erro ao criar categoria.', true);
+  S.cats.push(data);
+  render(); renderModal();
+  toast('Categoria criada ✓');
+}
+async function editCat(id, field, v) {
+  const c = S.cats.find(x => x.id === id);
+  if (!c) return;
+  v = v.trim();
+  if (field === 'name' && !v) { renderModal(); return; }
+  if (field === 'emoji' && !v) v = '📌';
+  const old = c[field];
+  if (old === v) return;
+  c[field] = v;
+  render();
+  const { error } = await sb.from('categories').update({ [field]: v }).eq('id', id);
+  if (error) { c[field] = old; render(); renderModal(); toast('Erro ao salvar categoria.', true); }
+}
+async function toggleCatWorkout(id) {
+  const c = S.cats.find(x => x.id === id);
+  if (!c) return;
+  const nv = !c.is_workout, kind = nv ? 'workout' : 'habit';
+  const old = c.is_workout;
+  const hs = S.habits.filter(h => h.category_id === id);
+  const oldKinds = hs.map(h => h.category);
+  c.is_workout = nv;
+  hs.forEach(h => h.category = kind);
+  render(); renderModal();
+  let err = (await sb.from('categories').update({ is_workout: nv }).eq('id', id)).error;
+  if (!err && hs.length) err = (await sb.from('habits').update({ category: kind }).eq('category_id', id)).error;
+  if (err) {
+    c.is_workout = old;
+    hs.forEach((h, i) => h.category = oldKinds[i]);
+    render(); renderModal();
+    toast('Erro ao atualizar categoria.', true);
+  }
+}
+async function moveCat(id, dir) {
+  const i = S.cats.findIndex(c => c.id === id), j = i + dir;
+  if (i < 0 || j < 0 || j >= S.cats.length) return;
+  const oldPos = new Map(S.cats.map(c => [c.id, c.position]));
+  const arr = [...S.cats];
+  [arr[i], arr[j]] = [arr[j], arr[i]];
+  arr.forEach((c, k) => c.position = k);
+  S.cats = arr;
+  render(); renderModal();
+  const res = await Promise.all(arr.map(c => sb.from('categories').update({ position: c.position }).eq('id', c.id)));
+  if (res.some(r => r.error)) {
+    arr.forEach(c => c.position = oldPos.get(c.id));
+    S.cats.sort((a, b) => a.position - b.position);
+    render(); renderModal();
+    toast('Erro ao reordenar.', true);
+  }
+}
+async function deleteCat(id) {
+  const c = S.cats.find(x => x.id === id);
+  if (!c) return;
+  if (S.cats.length < 2) return toast('Mantenha ao menos uma categoria.', true);
+  const target = S.cats.find(x => x.id !== id && x.is_workout === c.is_workout) || S.cats.find(x => x.id !== id);
+  const hs = S.habits.filter(h => h.category_id === id);
+  const msg = hs.length
+    ? `Excluir "${c.name}"? Os ${hs.length} item(ns) dela serão movidos para "${target.name}".`
+    : `Excluir "${c.name}"?`;
+  if (!confirm(msg)) return;
+  if (hs.length) {
+    const { error } = await sb.from('habits').update({ category_id: target.id, category: catKind(target) }).eq('category_id', id);
+    if (error) return toast('Erro ao mover os itens.', true);
+    hs.forEach(h => { h.category_id = target.id; h.category = catKind(target); });
+  }
+  const { error } = await sb.from('categories').delete().eq('id', id);
+  if (error) return toast('Erro ao excluir categoria.', true);
+  S.cats = S.cats.filter(x => x.id !== id);
+  if (S.filter === id) S.filter = 'all';
+  if (S.mcat === id) S.mcat = null;
+  render(); renderModal();
+}
+
+// ----- hábitos -----
 async function addHabit() {
   const title = $('mTitle').value.trim();
   if (!title) return;
-  const { data, error } = await sb.from('habits').insert({ user_id: S.uid, title, category: $('mCat').value }).select().single();
+  const cs = viewCats();
+  const cat = cs.find(c => c.id === $('mCat').value) || cs[0];
+  const row = { user_id: S.uid, title, category: catKind(cat) };
+  if (S.catsOk) row.category_id = cat.id;
+  const { data, error } = await sb.from('habits').insert(row).select().single();
   if (error) return toast('Erro ao adicionar.', true);
   S.habits.push(data);
   render(); renderModal();
+}
+async function setHabitCat(id, catId) {
+  const h = habitById(id), c = viewCats().find(x => x.id === catId);
+  if (!h || !c) return;
+  const old = { category: h.category, category_id: h.category_id };
+  h.category = catKind(c);
+  if (S.catsOk) h.category_id = c.id;
+  render(); renderModal();
+  const upd = S.catsOk ? { category: h.category, category_id: c.id } : { category: h.category };
+  const { error } = await sb.from('habits').update(upd).eq('id', id);
+  if (error) { Object.assign(h, old); render(); renderModal(); toast('Erro ao mover item.', true); }
 }
 async function renameHabit(id, v) {
   const title = v.trim();
@@ -1213,20 +1393,32 @@ function vGoals() {
       </div>
     </div>`;
   };
-  const sec = (title, arr) => `
-    <section class="mb-6">
-      <h2 class="text-xs uppercase tracking-wider text-neutral-500 font-semibold mb-2">${title}</h2>
-      <div class="space-y-3">${arr.length ? arr.map(card).join('') : '<div class="card px-4 py-4 text-sm text-neutral-500">Nenhuma meta ainda.</div>'}</div>
+  // seções minimizadas por padrão; toque no cabeçalho para expandir/recolher
+  const sec = (key, title, arr) => {
+    const open = !!S.gopen[key];
+    const done = arr.filter(g => g.completed).length;
+    return `
+    <section class="mb-3">
+      <button onclick="toggleGoalSec('${key}')" class="item w-full card px-4 py-3.5 flex items-center justify-between text-left">
+        <span class="font-semibold text-sm">${title}</span>
+        <span class="flex items-center gap-2 text-xs text-neutral-500">
+          ${arr.length ? `${arr.length} ${arr.length === 1 ? 'meta' : 'metas'} · ${done} ✅` : 'vazio'}
+          <span class="text-lg leading-none inline-block transition-transform ${open ? 'rotate-90' : ''}">›</span>
+        </span>
+      </button>
+      ${open ? `<div class="space-y-3 mt-3 fade">${arr.length ? arr.map(card).join('') : '<div class="card px-4 py-4 text-sm text-neutral-500">Nenhuma meta ainda.</div>'}</div>` : ''}
     </section>`;
+  };
   return `
     <div class="flex items-center justify-between mb-4">
       <h1 class="text-xl font-bold">Metas</h1>
       <button onclick="openGoal()" class="btn">+ Nova</button>
     </div>
-    ${sec('💑 Metas do Casal', shared)}
-    ${sec('🎯 Minhas Metas', mine)}
-    <p class="text-xs text-neutral-600">Dica: toque no valor para digitar um número exato.</p>`;
+    ${sec('couple', '💑 Metas do Casal', shared)}
+    ${sec('mine', '🎯 Minhas Metas', mine)}
+    <p class="text-xs text-neutral-600 mt-4">Dica: toque no valor para digitar um número exato.</p>`;
 }
+function toggleGoalSec(k) { S.gopen[k] = !S.gopen[k]; render(); }
 
 async function updateGoal(g, val) {
   const old = { current_value: g.current_value, completed: g.completed };
