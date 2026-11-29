@@ -61,6 +61,7 @@
   <nav id="nav" class="fixed bottom-0 inset-x-0 z-30 bg-[#0f0f0f] border-t border-[#262626] flex safe-b md:inset-x-auto md:left-0 md:top-0 md:w-48 md:h-full md:flex-col md:border-t-0 md:border-r md:p-3 md:gap-1"></nav>
   <main class="md:ml-48 safe-t">
     <div class="max-w-xl mx-auto px-4 pt-4 pb-28 md:pb-10">
+      <div id="lockbar"></div>
       <div id="banner"></div>
       <div id="content" class="fade"></div>
     </div>
@@ -92,6 +93,11 @@ const S = {
   extrasOk: false, achBusy: false, settledFor: null
 };
 try { S.cool = Number(localStorage.getItem('nudge_cool') || 0); } catch (e) {}
+
+const START_DATE = '2026-12-01';
+const START_TS = new Date(2026, 11, 1, 0, 0, 0).getTime();
+const locked = () => Date.now() < START_TS;
+const blockedMsg = () => toast('🔒 Bloqueado até 01/12: dá para editar, mas não registrar.', true);
 
 // ----------------------- utilidades -----------------------
 const $ = id => document.getElementById(id);
@@ -208,6 +214,7 @@ function dayItems(uid, date) {
 }
 
 function dayPct(uid, date) {
+  if (date < START_DATE) return 0;
   const items = dayItems(uid, date);
   if (!items.length) {
     // dia de descanso (nada programado) não quebra streak; antes de existir qualquer hábito = 0
@@ -216,9 +223,13 @@ function dayPct(uid, date) {
   return items.filter(i => i.done).length / items.length;
 }
 function rangePct(uid, days) {
-  let s = 0;
-  for (let i = 0; i < days; i++) s += dayPct(uid, addDays(today(), -i));
-  return s / days;
+  let s = 0, n = 0;
+  for (let i = 0; i < days; i++) {
+    const d = addDays(today(), -i);
+    if (d < START_DATE) continue;
+    s += dayPct(uid, d); n++;
+  }
+  return n ? s / n : 0;
 }
 function streak(uid) {
   let d = today();
@@ -282,6 +293,7 @@ function firstDate(uid) {
 // média de dayPct entre duas datas (inclusive)
 function rangeAvg(uid, from, to) {
   let s = 0, n = 0;
+  if (from < START_DATE) from = START_DATE;
   for (let d = from; d <= to; d = addDays(d, 1)) { s += dayPct(uid, d); n++; }
   return n ? s / n : 0;
 }
@@ -329,7 +341,7 @@ async function loadExtras() {
 // Fecha semanas passadas que ainda não têm resultado registrado.
 // O primeiro aparelho a abrir o app depois da virada grava; os demais ignoram (insert ignora duplicados).
 async function settleWeeks() {
-  if (!S.extrasOk || S.profiles.length < 2) return;
+  if (!S.extrasOk || S.profiles.length < 2 || locked()) return;
   await loadPrize();
   const cur = weekStart(today()), lastWeek = addDays(cur, -7);
   const have = new Set(S.results.map(r => r.week_start));
@@ -376,7 +388,7 @@ function weekSummary(uid, ws) {
   const days = [], agg = {};
   for (let i = 0; i < 7; i++) {
     const d = addDays(ws, i);
-    if (d > t) { days.push({ d, fut: true, p: 0, has: false }); continue; }
+    if (d > t || d < START_DATE) { days.push({ d, fut: true, p: 0, has: false }); continue; }
     const items = dayItems(uid, d);
     days.push({ d, fut: false, p: dayPct(uid, d), has: items.length > 0 });
     if (d < t) { // dia de hoje ainda está em andamento: não entra no "mais falho"
@@ -554,7 +566,7 @@ function achStats(uid) {
 }
 
 async function checkAchievements(quiet) {
-  if (S.achBusy || !S.uid || !S.extrasOk) return;
+  if (S.achBusy || !S.uid || !S.extrasOk || locked()) return;
   S.achBusy = true;
   try {
     const st = achStats(S.uid);
@@ -690,9 +702,9 @@ async function loadAll() {
   S.habits = hb.data || [];
   await loadCats();
   await ensureCats();
-  S.done = new Set(lg.filter(r => r.habit_id).map(r => r.habit_id + '|' + r.log_date));
+  S.done = new Set(lg.filter(r => r.habit_id && r.log_date >= START_DATE).map(r => r.habit_id + '|' + r.log_date));
   S.orph = {};
-  lg.filter(r => !r.habit_id).forEach(r => addOrphan({ user_id: r.user_id, log_date: r.log_date, title: r.habit_title, category: r.habit_category }));
+  lg.filter(r => !r.habit_id && r.log_date >= START_DATE).forEach(r => addOrphan({ user_id: r.user_id, log_date: r.log_date, title: r.habit_title, category: r.habit_category }));
   S.goals = gl.data || [];
   S.nudges = nd.data || [];
 }
@@ -774,6 +786,7 @@ function render() {
   renderBanner();
   const views = { today: vToday, tasks: vTasks, rank: vRank, goals: vGoals, profile: vProfile };
   $('content').innerHTML = views[S.tab]();
+  tickLock();
 }
 
 // ----------------------- ABA HOJE -----------------------
@@ -794,7 +807,7 @@ function vToday() {
       <span class="flex-1 text-sm text-neutral-500">${esc(h.title)}</span>
       <span class="text-[10px] text-neutral-600">removido</span>
     </div>`;
-    return `<button onclick="toggleHabit('${h.id}')" class="item w-full flex items-center gap-3 text-left card px-4 py-3.5 ${on ? 'border-emerald-500/40 bg-emerald-500/5' : ''}">
+    return `<button onclick="toggleHabit('${h.id}')" class="item w-full flex items-center gap-3 text-left card px-4 py-3.5 ${on ? 'border-emerald-500/40 bg-emerald-500/5' : ''} ${S.date < START_DATE ? 'opacity-60' : ''}">
       <span class="chk ${on ? 'on' : ''}">${on ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#04130D" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>' : ''}</span>
       <span class="flex-1 ${on ? 'text-neutral-400 line-through decoration-neutral-600' : ''}">${esc(h.title)}</span>
     </button>`;
@@ -834,7 +847,7 @@ function vToday() {
     <div class="card p-4">
       <label class="text-xs uppercase tracking-wider text-neutral-500 font-semibold">📝 Nota do dia</label>
       <div class="flex gap-2 mt-2 items-start">
-        <textarea rows="2" maxlength="500" oninput="S.note=this.value" placeholder="Como foi o dia/treino?" class="inp flex-1 resize-none">${esc(S.note)}</textarea>
+        <textarea rows="2" maxlength="500" oninput="S.note=this.value" placeholder="Como foi o dia/treino?" class="inp flex-1 resize-none" ${S.date < START_DATE ? 'disabled' : ''}>${esc(S.note)}</textarea>
         <button onclick="saveNote()" class="btn">Salvar</button>
       </div>
     </div>
@@ -865,6 +878,7 @@ function shiftDate(n) {
 }
 
 async function toggleHabit(id) {
+  if (S.date < START_DATE) return blockedMsg();
   const key = id + '|' + S.date;
   const date = S.date;
   const was = S.done.has(key);
@@ -916,6 +930,7 @@ function confetti() {
 }
 
 async function saveNote() {
+  if (S.date < START_DATE) return blockedMsg();
   const content = S.note.trim();
   const { error } = await sb.from('daily_notes').upsert(
     { user_id: S.uid, note_date: S.date, content },
@@ -992,6 +1007,7 @@ async function addTask(e) {
 }
 
 async function toggleTask(id) {
+  if (locked()) return blockedMsg();
   const t = S.tasks && S.tasks.find(x => x.id === id);
   if (!t) return;
   t.completed = !t.completed;
@@ -1431,10 +1447,12 @@ async function updateGoal(g, val) {
   else if (g.completed) checkAchievements();
 }
 function adjustGoal(id, d) {
+  if (locked()) return blockedMsg();
   const g = S.goals.find(x => x.id === id);
   if (g) updateGoal(g, Number(g.current_value) + d);
 }
 function setGoalValue(id) {
+  if (locked()) return blockedMsg();
   const g = S.goals.find(x => x.id === id);
   if (!g) return;
   const v = prompt('Valor atual de "' + g.title + '":', g.current_value);
@@ -1603,7 +1621,7 @@ async function saveProfile() {
   if (error) return toast('Erro ao salvar perfil.', true);
   Object.assign(p, upd);
   const hasLogs = S.px && S.px.uid === S.uid && S.px.weights.length > 0;
-  if (!isNaN(w) && (Number(old) !== w || !hasLogs)) {
+  if (!locked() && !isNaN(w) && (Number(old) !== w || !hasLogs)) {
     const { error: e2 } = await sb.from('weight_logs').insert({ user_id: S.uid, weight: w, logged_at: today() });
     if (e2) toast('Perfil salvo, mas o histórico de peso falhou.', true);
   }
@@ -1671,6 +1689,20 @@ setInterval(() => {
 async function logout() {
   await sb.auth.signOut();
 }
+
+function tickLock() {
+  const el = $('lockbar');
+  if (!el) return;
+  if (!locked()) { if (el.innerHTML) { el.innerHTML = ''; if (S.uid) render(); } return; }
+  const s = Math.max(0, Math.floor((START_TS - Date.now()) / 1000));
+  const d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), sec = s % 60;
+  const box = (v, l) => `<div class="flex-1 bg-[#0f0f0f] rounded-xl py-2"><div class="text-xl font-bold text-emerald-400 tabular-nums">${pad(v)}</div><div class="text-[10px] text-neutral-500">${l}</div></div>`;
+  el.innerHTML = `<div class="card p-4 mb-4 border-amber-500/40 bg-amber-500/5 text-center">
+    <div class="text-sm font-semibold mb-1">🔒 O projeto começa em 01/12</div>
+    <div class="text-xs text-neutral-400 mb-3">Configure hábitos, treinos e metas. Marcar e registrar liberam no início.</div>
+    <div class="flex gap-2">${box(d, 'dias')}${box(h, 'horas')}${box(m, 'min')}${box(sec, 'seg')}</div></div>`;
+}
+setInterval(tickLock, 1000);
 
 // ----------------------- INÍCIO -----------------------
 $('login').classList.remove('hidden');
