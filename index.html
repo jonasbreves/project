@@ -2,42 +2,1614 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
-<meta name="theme-color" content="#0A0A0A">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#09090B">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Constância">
 <title>Constância</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🔥%3C/text%3E%3C/svg%3E">
-<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<style>
-  html, body { background:#0A0A0A; color:#FAFAFA; -webkit-tap-highlight-color: transparent; }
-  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif; overscroll-behavior-y: none; }
-  .card { background:#141414; border:1px solid #262626; border-radius:16px; }
-  .inp { width:100%; background:#0A0A0A; border:1px solid #262626; border-radius:12px; padding:10px 12px; color:#FAFAFA; outline:none; font-size:16px; }
-  .inp:focus { border-color:#10B981; }
-  .btn { background:#10B981; color:#04130D; font-weight:700; border-radius:12px; padding:10px 16px; transition:transform .1s, opacity .2s; }
-  .btn:active { transform:scale(.97); }
-  .btn:disabled { opacity:.45; }
-  .btn-ghost { background:#1a1a1a; color:#FAFAFA; border:1px solid #262626; border-radius:12px; padding:8px 14px; font-weight:600; }
-  .btn-ghost:active { transform:scale(.97); }
-  .pb { height:8px; background:#1f1f1f; border-radius:999px; overflow:hidden; }
-  .pb > div { height:100%; background:#10B981; border-radius:999px; transition:width .35s ease; }
-  .chk { width:26px; height:26px; border-radius:999px; border:2px solid #3a3a3a; display:flex; align-items:center; justify-content:center; flex:none; transition:all .15s; }
-  .chk.on { background:#10B981; border-color:#10B981; }
-  .item { transition: background .15s, transform .1s; }
-  .item:active { transform:scale(.99); }
-  .safe-b { padding-bottom: env(safe-area-inset-bottom); }
-  .safe-t { padding-top: env(safe-area-inset-top); }
-  .fade { animation: fade .25s ease; }
-  @keyframes fade { from { opacity:0; transform:translateY(6px);} to { opacity:1; transform:none; } }
-  input[type=date]::-webkit-calendar-picker-indicator { filter: invert(1); }
-  .gray { filter: grayscale(1); }
-  .noscroll::-webkit-scrollbar { display:none; }
-  .noscroll { scrollbar-width:none; }
-</style>
+<!-- CSS compilado (Tailwind). Fonte: estilos.src.css · gerar com: node build-css.mjs -->
+<style id="app-css">
+@layer properties;
+@layer theme, base, components, utilities;
+@layer theme {
+:root, :host {
+--font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
+"Courier New", monospace;
+--color-amber-500: oklch(76.9% 0.188 70.08);
+--color-white: #fff;
+--spacing: 0.25rem;
+--container-sm: 24rem;
+--container-xl: 36rem;
+--text-xs: 0.75rem;
+--text-xs--line-height: calc(1 / 0.75);
+--text-sm: 0.875rem;
+--text-sm--line-height: calc(1.25 / 0.875);
+--text-base: 1rem;
+--text-base--line-height: calc(1.5 / 1);
+--text-lg: 1.125rem;
+--text-lg--line-height: calc(1.75 / 1.125);
+--text-xl: 1.25rem;
+--text-xl--line-height: calc(1.75 / 1.25);
+--text-2xl: 1.5rem;
+--text-2xl--line-height: calc(2 / 1.5);
+--text-3xl: 1.875rem;
+--text-3xl--line-height: calc(2.25 / 1.875);
+--text-5xl: 3rem;
+--text-5xl--line-height: 1;
+--font-weight-semibold: 600;
+--font-weight-bold: 700;
+--tracking-normal: 0em;
+--tracking-wider: 0.05em;
+--leading-tight: 1.25;
+--leading-snug: 1.375;
+--radius-xs: 0.125rem;
+--radius-md: 0.375rem;
+--radius-xl: 0.75rem;
+--radius-2xl: 1rem;
+--default-transition-duration: 150ms;
+--default-transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+--default-font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+--default-mono-font-family: var(--font-mono);
+}
+}
+@layer base {
+*, ::after, ::before, ::backdrop, ::file-selector-button {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+border: 0 solid;
+}
+html, :host {
+line-height: 1.5;
+-webkit-text-size-adjust: 100%;
+tab-size: 4;
+font-family: var(--default-font-family, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji");
+font-feature-settings: var(--default-font-feature-settings, normal);
+font-variation-settings: var(--default-font-variation-settings, normal);
+-webkit-tap-highlight-color: transparent;
+}
+hr {
+height: 0;
+color: inherit;
+border-top-width: 1px;
+}
+abbr:where([title]) {
+-webkit-text-decoration: underline dotted;
+text-decoration: underline dotted;
+}
+h1, h2, h3, h4, h5, h6 {
+font-size: inherit;
+font-weight: inherit;
+}
+a {
+color: inherit;
+-webkit-text-decoration: inherit;
+text-decoration: inherit;
+}
+b, strong {
+font-weight: bolder;
+}
+code, kbd, samp, pre {
+font-family: var(--default-mono-font-family, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace);
+font-feature-settings: var(--default-mono-font-feature-settings, normal);
+font-variation-settings: var(--default-mono-font-variation-settings, normal);
+font-size: 1em;
+}
+small {
+font-size: 80%;
+}
+sub, sup {
+font-size: 75%;
+line-height: 0;
+position: relative;
+vertical-align: baseline;
+}
+sub {
+bottom: -0.25em;
+}
+sup {
+top: -0.5em;
+}
+table {
+text-indent: 0;
+border-color: inherit;
+border-collapse: collapse;
+}
+:-moz-focusring:where(:not(iframe)) {
+outline: auto;
+}
+progress {
+vertical-align: baseline;
+}
+summary {
+display: list-item;
+}
+ol, ul, menu {
+list-style: none;
+}
+img, svg, video, canvas, audio, iframe, embed, object {
+display: block;
+vertical-align: middle;
+}
+img, video {
+max-width: 100%;
+height: auto;
+}
+button, input, select, optgroup, textarea, ::file-selector-button {
+font: inherit;
+font-feature-settings: inherit;
+font-variation-settings: inherit;
+letter-spacing: inherit;
+color: inherit;
+border-radius: 0;
+background-color: transparent;
+opacity: 1;
+}
+:where(select:is([multiple], [size])) optgroup {
+font-weight: bolder;
+}
+:where(select:is([multiple], [size])) optgroup option {
+padding-inline-start: 20px;
+}
+::file-selector-button {
+margin-inline-end: 4px;
+}
+::placeholder {
+opacity: 1;
+}
+@supports (not (-webkit-appearance: -apple-pay-button))  or (contain-intrinsic-size: 1px) {
+::placeholder {
+color: currentcolor;
+@supports (color: color-mix(in lab, red, red)) {
+color: color-mix(in oklab, currentcolor 50%, transparent);
+}
+}
+}
+textarea {
+resize: vertical;
+}
+::-webkit-search-decoration {
+-webkit-appearance: none;
+}
+::-webkit-date-and-time-value {
+min-height: 1lh;
+text-align: inherit;
+}
+::-webkit-datetime-edit {
+display: inline-flex;
+}
+::-webkit-datetime-edit-fields-wrapper {
+padding: 0;
+}
+::-webkit-datetime-edit, ::-webkit-datetime-edit-year-field, ::-webkit-datetime-edit-month-field, ::-webkit-datetime-edit-day-field, ::-webkit-datetime-edit-hour-field, ::-webkit-datetime-edit-minute-field, ::-webkit-datetime-edit-second-field, ::-webkit-datetime-edit-millisecond-field, ::-webkit-datetime-edit-meridiem-field {
+padding-block: 0;
+}
+::-webkit-calendar-picker-indicator {
+line-height: 1;
+}
+:-moz-ui-invalid {
+box-shadow: none;
+}
+button, input:where([type="button"], [type="reset"], [type="submit"]), ::file-selector-button {
+appearance: button;
+}
+::-webkit-inner-spin-button, ::-webkit-outer-spin-button {
+height: auto;
+}
+[hidden]:where(:not([hidden="until-found"])) {
+display: none !important;
+}
+}
+@layer utilities {
+.sr-only {
+position: absolute;
+width: 1px;
+height: 1px;
+padding: 0;
+margin: -1px;
+overflow: hidden;
+clip-path: inset(50%);
+white-space: nowrap;
+border-width: 0;
+}
+.absolute {
+position: absolute;
+}
+.fixed {
+position: fixed;
+}
+.relative {
+position: relative;
+}
+.inset-x-0 {
+inset-inline: 0px;
+}
+.top-1\.5 {
+top: calc(var(--spacing) * 1.5);
+}
+.right-0 {
+right: 0px;
+}
+.bottom-0 {
+bottom: 0px;
+}
+.-left-\[21px\] {
+left: calc(21px * -1);
+}
+.z-30 {
+z-index: 30;
+}
+.-mx-4 {
+margin-inline: calc(var(--spacing) * -4);
+}
+.mx-auto {
+margin-inline: auto;
+}
+.-my-2\.5 {
+margin-block: calc(var(--spacing) * -2.5);
+}
+.my-3 {
+margin-block: calc(var(--spacing) * 3);
+}
+.mt-1 {
+margin-top: var(--spacing);
+}
+.mt-2 {
+margin-top: calc(var(--spacing) * 2);
+}
+.mt-3 {
+margin-top: calc(var(--spacing) * 3);
+}
+.mt-4 {
+margin-top: calc(var(--spacing) * 4);
+}
+.mt-6 {
+margin-top: calc(var(--spacing) * 6);
+}
+.mt-8 {
+margin-top: calc(var(--spacing) * 8);
+}
+.-mr-2 {
+margin-right: calc(var(--spacing) * -2);
+}
+.-mr-2\.5 {
+margin-right: calc(var(--spacing) * -2.5);
+}
+.-mr-3 {
+margin-right: calc(var(--spacing) * -3);
+}
+.mr-auto {
+margin-right: auto;
+}
+.-mb-1 {
+margin-bottom: calc(var(--spacing) * -1);
+}
+.mb-0\.5 {
+margin-bottom: calc(var(--spacing) * 0.5);
+}
+.mb-1 {
+margin-bottom: var(--spacing);
+}
+.mb-2 {
+margin-bottom: calc(var(--spacing) * 2);
+}
+.mb-3 {
+margin-bottom: calc(var(--spacing) * 3);
+}
+.mb-4 {
+margin-bottom: calc(var(--spacing) * 4);
+}
+.mb-5 {
+margin-bottom: calc(var(--spacing) * 5);
+}
+.mb-6 {
+margin-bottom: calc(var(--spacing) * 6);
+}
+.ml-1 {
+margin-left: var(--spacing);
+}
+.flex {
+display: flex;
+}
+.grid {
+display: grid;
+}
+.hidden {
+display: none;
+}
+.inline-block {
+display: inline-block;
+}
+.aspect-square {
+aspect-ratio: 1 / 1;
+}
+.h-2\.5 {
+height: calc(var(--spacing) * 2.5);
+}
+.h-3 {
+height: calc(var(--spacing) * 3);
+}
+.h-9 {
+height: calc(var(--spacing) * 9);
+}
+.h-11 {
+height: calc(var(--spacing) * 11);
+}
+.h-16 {
+height: calc(var(--spacing) * 16);
+}
+.h-full {
+height: 100%;
+}
+.min-h-4 {
+min-height: calc(var(--spacing) * 4);
+}
+.min-h-11 {
+min-height: calc(var(--spacing) * 11);
+}
+.min-h-12 {
+min-height: calc(var(--spacing) * 12);
+}
+.min-h-14 {
+min-height: calc(var(--spacing) * 14);
+}
+.min-h-\[1\.25rem\] {
+min-height: 1.25rem;
+}
+.min-h-screen {
+min-height: 100vh;
+}
+.\!w-12 {
+width: calc(var(--spacing) * 12) !important;
+}
+.\!w-auto {
+width: auto !important;
+}
+.w-2\.5 {
+width: calc(var(--spacing) * 2.5);
+}
+.w-3 {
+width: calc(var(--spacing) * 3);
+}
+.w-9 {
+width: calc(var(--spacing) * 9);
+}
+.w-11 {
+width: calc(var(--spacing) * 11);
+}
+.w-24 {
+width: calc(var(--spacing) * 24);
+}
+.w-full {
+width: 100%;
+}
+.max-w-\[120px\] {
+max-width: 120px;
+}
+.max-w-sm {
+max-width: var(--container-sm);
+}
+.max-w-xl {
+max-width: var(--container-xl);
+}
+.min-w-0 {
+min-width: 0px;
+}
+.min-w-11 {
+min-width: calc(var(--spacing) * 11);
+}
+.flex-1 {
+flex: 1;
+}
+.flex-none {
+flex: none;
+}
+.rotate-90 {
+rotate: 90deg;
+}
+.rotate-180 {
+rotate: 180deg;
+}
+.cursor-pointer {
+cursor: pointer;
+}
+.resize-none {
+resize: none;
+}
+.grid-cols-2 {
+grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.grid-cols-3 {
+grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.grid-cols-10 {
+grid-template-columns: repeat(10, minmax(0, 1fr));
+}
+.flex-col {
+flex-direction: column;
+}
+.items-center {
+align-items: center;
+}
+.items-end {
+align-items: flex-end;
+}
+.items-start {
+align-items: flex-start;
+}
+.justify-between {
+justify-content: space-between;
+}
+.justify-center {
+justify-content: center;
+}
+.justify-end {
+justify-content: flex-end;
+}
+.gap-0\.5 {
+gap: calc(var(--spacing) * 0.5);
+}
+.gap-1 {
+gap: var(--spacing);
+}
+.gap-1\.5 {
+gap: calc(var(--spacing) * 1.5);
+}
+.gap-2 {
+gap: calc(var(--spacing) * 2);
+}
+.gap-3 {
+gap: calc(var(--spacing) * 3);
+}
+.gap-4 {
+gap: calc(var(--spacing) * 4);
+}
+:where(.space-y-1 > :not(:last-child)) {
+--tw-space-y-reverse: 0;
+margin-block-start: calc(var(--spacing) * var(--tw-space-y-reverse));
+margin-block-end: calc(var(--spacing) * calc(1 - var(--tw-space-y-reverse)));
+}
+:where(.space-y-1\.5 > :not(:last-child)) {
+--tw-space-y-reverse: 0;
+margin-block-start: calc(calc(var(--spacing) * 1.5) * var(--tw-space-y-reverse));
+margin-block-end: calc(calc(var(--spacing) * 1.5) * calc(1 - var(--tw-space-y-reverse)));
+}
+:where(.space-y-2 > :not(:last-child)) {
+--tw-space-y-reverse: 0;
+margin-block-start: calc(calc(var(--spacing) * 2) * var(--tw-space-y-reverse));
+margin-block-end: calc(calc(var(--spacing) * 2) * calc(1 - var(--tw-space-y-reverse)));
+}
+:where(.space-y-3 > :not(:last-child)) {
+--tw-space-y-reverse: 0;
+margin-block-start: calc(calc(var(--spacing) * 3) * var(--tw-space-y-reverse));
+margin-block-end: calc(calc(var(--spacing) * 3) * calc(1 - var(--tw-space-y-reverse)));
+}
+:where(.space-y-4 > :not(:last-child)) {
+--tw-space-y-reverse: 0;
+margin-block-start: calc(calc(var(--spacing) * 4) * var(--tw-space-y-reverse));
+margin-block-end: calc(calc(var(--spacing) * 4) * calc(1 - var(--tw-space-y-reverse)));
+}
+:where(.space-y-5 > :not(:last-child)) {
+--tw-space-y-reverse: 0;
+margin-block-start: calc(calc(var(--spacing) * 5) * var(--tw-space-y-reverse));
+margin-block-end: calc(calc(var(--spacing) * 5) * calc(1 - var(--tw-space-y-reverse)));
+}
+.truncate {
+overflow: hidden;
+text-overflow: ellipsis;
+white-space: nowrap;
+}
+.overflow-hidden {
+overflow: hidden;
+}
+.overflow-x-auto {
+overflow-x: auto;
+}
+.rounded-2xl {
+border-radius: var(--radius-2xl);
+}
+.rounded-full {
+border-radius: calc(infinity * 1px);
+}
+.rounded-md {
+border-radius: var(--radius-md);
+}
+.rounded-xl {
+border-radius: var(--radius-xl);
+}
+.rounded-xs {
+border-radius: var(--radius-xs);
+}
+.border {
+border-style: var(--tw-border-style);
+border-width: 1px;
+}
+.border-t {
+border-top-style: var(--tw-border-style);
+border-top-width: 1px;
+}
+.border-b {
+border-bottom-style: var(--tw-border-style);
+border-bottom-width: 1px;
+}
+.border-l {
+border-left-style: var(--tw-border-style);
+border-left-width: 1px;
+}
+.\!border-accent {
+border-color: var(--accent) !important;
+}
+.border-accent {
+border-color: var(--accent);
+}
+.border-accent\/30 {
+border-color: var(--accent);
+@supports (color: color-mix(in lab, red, red)) {
+border-color: color-mix(in oklab, var(--accent) 30%, transparent);
+}
+}
+.border-accent\/40 {
+border-color: var(--accent);
+@supports (color: color-mix(in lab, red, red)) {
+border-color: color-mix(in oklab, var(--accent) 40%, transparent);
+}
+}
+.border-accent\/50 {
+border-color: var(--accent);
+@supports (color: color-mix(in lab, red, red)) {
+border-color: color-mix(in oklab, var(--accent) 50%, transparent);
+}
+}
+.border-amber-500\/40 {
+border-color: color-mix(in srgb, oklch(76.9% 0.188 70.08) 40%, transparent);
+@supports (color: color-mix(in lab, red, red)) {
+border-color: color-mix(in oklab, var(--color-amber-500) 40%, transparent);
+}
+}
+.border-line {
+border-color: var(--border);
+}
+.border-line-strong {
+border-color: var(--border-strong);
+}
+.bg-accent {
+background-color: var(--accent);
+}
+.bg-accent\/5 {
+background-color: var(--accent);
+@supports (color: color-mix(in lab, red, red)) {
+background-color: color-mix(in oklab, var(--accent) 5%, transparent);
+}
+}
+.bg-accent\/10 {
+background-color: var(--accent);
+@supports (color: color-mix(in lab, red, red)) {
+background-color: color-mix(in oklab, var(--accent) 10%, transparent);
+}
+}
+.bg-accent\/15 {
+background-color: var(--accent);
+@supports (color: color-mix(in lab, red, red)) {
+background-color: color-mix(in oklab, var(--accent) 15%, transparent);
+}
+}
+.bg-amber-500\/5 {
+background-color: color-mix(in srgb, oklch(76.9% 0.188 70.08) 5%, transparent);
+@supports (color: color-mix(in lab, red, red)) {
+background-color: color-mix(in oklab, var(--color-amber-500) 5%, transparent);
+}
+}
+.bg-surface {
+background-color: var(--surface);
+}
+.bg-surface-2 {
+background-color: var(--surface-2);
+}
+.object-cover {
+object-fit: cover;
+}
+.\!p-0 {
+padding: 0px !important;
+}
+.p-1 {
+padding: var(--spacing);
+}
+.p-3 {
+padding: calc(var(--spacing) * 3);
+}
+.p-4 {
+padding: calc(var(--spacing) * 4);
+}
+.p-5 {
+padding: calc(var(--spacing) * 5);
+}
+.\!px-1 {
+padding-inline: var(--spacing) !important;
+}
+.\!px-2 {
+padding-inline: calc(var(--spacing) * 2) !important;
+}
+.\!px-3 {
+padding-inline: calc(var(--spacing) * 3) !important;
+}
+.px-1 {
+padding-inline: var(--spacing);
+}
+.px-2 {
+padding-inline: calc(var(--spacing) * 2);
+}
+.px-3 {
+padding-inline: calc(var(--spacing) * 3);
+}
+.px-4 {
+padding-inline: calc(var(--spacing) * 4);
+}
+.px-6 {
+padding-inline: calc(var(--spacing) * 6);
+}
+.\!py-3 {
+padding-block: calc(var(--spacing) * 3) !important;
+}
+.py-0\.5 {
+padding-block: calc(var(--spacing) * 0.5);
+}
+.py-1 {
+padding-block: var(--spacing);
+}
+.py-1\.5 {
+padding-block: calc(var(--spacing) * 1.5);
+}
+.py-2 {
+padding-block: calc(var(--spacing) * 2);
+}
+.py-2\.5 {
+padding-block: calc(var(--spacing) * 2.5);
+}
+.py-3 {
+padding-block: calc(var(--spacing) * 3);
+}
+.py-3\.5 {
+padding-block: calc(var(--spacing) * 3.5);
+}
+.py-4 {
+padding-block: calc(var(--spacing) * 4);
+}
+.pt-1 {
+padding-top: var(--spacing);
+}
+.pt-4 {
+padding-top: calc(var(--spacing) * 4);
+}
+.pb-2 {
+padding-bottom: calc(var(--spacing) * 2);
+}
+.pb-3 {
+padding-bottom: calc(var(--spacing) * 3);
+}
+.pb-4 {
+padding-bottom: calc(var(--spacing) * 4);
+}
+.pl-4 {
+padding-left: calc(var(--spacing) * 4);
+}
+.text-center {
+text-align: center;
+}
+.text-left {
+text-align: left;
+}
+.text-right {
+text-align: right;
+}
+.\!text-2xl {
+font-size: var(--text-2xl) !important;
+line-height: var(--tw-leading, var(--text-2xl--line-height)) !important;
+}
+.text-2xl {
+font-size: var(--text-2xl);
+line-height: var(--tw-leading, var(--text-2xl--line-height));
+}
+.text-3xl {
+font-size: var(--text-3xl);
+line-height: var(--tw-leading, var(--text-3xl--line-height));
+}
+.text-5xl {
+font-size: var(--text-5xl);
+line-height: var(--tw-leading, var(--text-5xl--line-height));
+}
+.text-base {
+font-size: var(--text-base);
+line-height: var(--tw-leading, var(--text-base--line-height));
+}
+.text-lg {
+font-size: var(--text-lg);
+line-height: var(--tw-leading, var(--text-lg--line-height));
+}
+.text-sm {
+font-size: var(--text-sm);
+line-height: var(--tw-leading, var(--text-sm--line-height));
+}
+.text-xl {
+font-size: var(--text-xl);
+line-height: var(--tw-leading, var(--text-xl--line-height));
+}
+.text-xs {
+font-size: var(--text-xs);
+line-height: var(--tw-leading, var(--text-xs--line-height));
+}
+.leading-none {
+--tw-leading: 1;
+line-height: 1;
+}
+.leading-snug {
+--tw-leading: var(--leading-snug);
+line-height: var(--leading-snug);
+}
+.leading-tight {
+--tw-leading: var(--leading-tight);
+line-height: var(--leading-tight);
+}
+.font-bold {
+--tw-font-weight: var(--font-weight-bold);
+font-weight: var(--font-weight-bold);
+}
+.font-semibold {
+--tw-font-weight: var(--font-weight-semibold);
+font-weight: var(--font-weight-semibold);
+}
+.tracking-normal {
+--tw-tracking: var(--tracking-normal);
+letter-spacing: var(--tracking-normal);
+}
+.tracking-wider {
+--tw-tracking: var(--tracking-wider);
+letter-spacing: var(--tracking-wider);
+}
+.break-words {
+overflow-wrap: break-word;
+}
+.whitespace-nowrap {
+white-space: nowrap;
+}
+.whitespace-pre-wrap {
+white-space: pre-wrap;
+}
+.\!text-danger-soft {
+color: var(--danger-soft) !important;
+}
+.\!text-muted {
+color: var(--text-muted) !important;
+}
+.text-accent-ink {
+color: var(--accent-ink);
+}
+.text-accent-soft {
+color: var(--accent-soft);
+}
+.text-danger-soft {
+color: var(--danger-soft);
+}
+.text-fg {
+color: var(--text);
+}
+.text-muted {
+color: var(--text-muted);
+}
+.text-secondary {
+color: var(--text-secondary);
+}
+.capitalize {
+text-transform: capitalize;
+}
+.normal-case {
+text-transform: none;
+}
+.uppercase {
+text-transform: uppercase;
+}
+.tabular-nums {
+--tw-numeric-spacing: tabular-nums;
+font-variant-numeric: var(--tw-ordinal,) var(--tw-slashed-zero,) var(--tw-numeric-figure,) var(--tw-numeric-spacing,) var(--tw-numeric-fraction,);
+}
+.opacity-30 {
+opacity: 30%;
+}
+.opacity-50 {
+opacity: 50%;
+}
+.opacity-60 {
+opacity: 60%;
+}
+.opacity-70 {
+opacity: 70%;
+}
+.ring-1 {
+--tw-ring-shadow: var(--tw-ring-inset,) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
+box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+}
+.ring-white\/40 {
+--tw-ring-color: color-mix(in srgb, #fff 40%, transparent);
+@supports (color: color-mix(in lab, red, red)) {
+--tw-ring-color: color-mix(in oklab, var(--color-white) 40%, transparent);
+}
+}
+.transition {
+transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events;
+transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+transition-duration: var(--tw-duration, var(--default-transition-duration));
+}
+.transition-transform {
+transition-property: transform, translate, scale, rotate;
+transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+transition-duration: var(--tw-duration, var(--default-transition-duration));
+}
+.first-letter\:uppercase::first-letter {
+text-transform: uppercase;
+}
+@media (width >= 48rem) {
+.md\:inset-x-auto {
+inset-inline: auto;
+}
+.md\:top-0 {
+top: 0px;
+}
+.md\:left-0 {
+left: 0px;
+}
+.md\:ml-48 {
+margin-left: calc(var(--spacing) * 48);
+}
+.md\:flex {
+display: flex;
+}
+.md\:h-full {
+height: 100%;
+}
+.md\:min-h-11 {
+min-height: calc(var(--spacing) * 11);
+}
+.md\:w-48 {
+width: calc(var(--spacing) * 48);
+}
+.md\:flex-none {
+flex: none;
+}
+.md\:flex-col {
+flex-direction: column;
+}
+.md\:flex-row {
+flex-direction: row;
+}
+.md\:justify-start {
+justify-content: flex-start;
+}
+.md\:gap-1 {
+gap: var(--spacing);
+}
+.md\:gap-3 {
+gap: calc(var(--spacing) * 3);
+}
+.md\:border-t-0 {
+border-top-style: var(--tw-border-style);
+border-top-width: 0px;
+}
+.md\:border-r {
+border-right-style: var(--tw-border-style);
+border-right-width: 1px;
+}
+.md\:p-0 {
+padding: 0px;
+}
+.md\:p-3 {
+padding: calc(var(--spacing) * 3);
+}
+.md\:px-3 {
+padding-inline: calc(var(--spacing) * 3);
+}
+.md\:text-sm {
+font-size: var(--text-sm);
+line-height: var(--tw-leading, var(--text-sm--line-height));
+}
+}
+}
+:root {
+color-scheme: dark;
+--bg: #09090B;
+--surface: #151518;
+--surface-2: #212126;
+--border: rgba(255,255,255,.06);
+--border-strong: rgba(255,255,255,.12);
+--check-border: #6B6B73;
+--text: #FAFAFA;
+--text-secondary: #BDBDC4;
+--text-muted: #96969F;
+--accent: #10B981;
+--accent-2: #14B8A6;
+--accent-soft: #34D399;
+--accent-ink: #04130D;
+--accent-glow: rgba(16,185,129,.25);
+--danger: #DC2626;
+--danger-soft: #F87171;
+--nav-bg: rgba(15,15,18,.72);
+--overlay: rgba(0,0,0,.7);
+}
+@layer base {
+*, ::before, ::after, ::backdrop {
+border-color: var(--border);
+}
+html, body {
+background: var(--bg);
+color: var(--text);
+-webkit-tap-highlight-color: transparent;
+}
+body {
+overscroll-behavior-y: none;
+font-variant-numeric: tabular-nums;
+font-feature-settings: "tnum";
+}
+input, textarea, select, button {
+font-feature-settings: inherit;
+font-variant-numeric: inherit;
+}
+button:not(:disabled), select, label[for], [role="button"] {
+cursor: pointer;
+}
+::placeholder {
+color: var(--text-muted);
+opacity: 1;
+}
+}
+@layer components {
+.card {
+background: var(--surface);
+border: 1px solid var(--border);
+border-radius: 16px;
+}
+.inner {
+background: var(--surface-2);
+border: 1px solid var(--border);
+border-radius: 12px;
+}
+.inp {
+width: 100%;
+min-height: 44px;
+background: var(--surface-2);
+border: 1px solid var(--border-strong);
+border-radius: 12px;
+padding: 10px 12px;
+color: var(--text);
+outline: none;
+font-size: 16px;
+}
+.inp:focus {
+border-color: var(--accent);
+}
+.btn {
+min-height: 44px;
+min-width: 44px;
+background: linear-gradient(135deg, var(--accent), var(--accent-2));
+box-shadow: 0 0 24px var(--accent-glow);
+color: var(--accent-ink);
+font-weight: 700;
+border-radius: 12px;
+padding: 10px 16px;
+transition: transform .1s, opacity .2s;
+}
+.btn:active {
+transform: scale(.97);
+}
+.btn:disabled {
+opacity: .45;
+box-shadow: none;
+}
+.btn-danger {
+min-height: 44px;
+background: var(--danger);
+color: #fff;
+font-weight: 700;
+border-radius: 12px;
+padding: 10px 16px;
+}
+.btn-danger:active {
+transform: scale(.97);
+}
+.btn-ghost {
+min-height: 44px;
+min-width: 44px;
+background: var(--surface-2);
+color: var(--text);
+border: 1px solid var(--border-strong);
+border-radius: 12px;
+padding: 8px 14px;
+font-weight: 600;
+}
+.btn-ghost:active {
+transform: scale(.97);
+}
+.icon-btn {
+display: inline-flex;
+align-items: center;
+justify-content: center;
+flex: none;
+width: 44px;
+height: 44px;
+border-radius: 12px;
+line-height: 1;
+color: var(--text-muted);
+}
+.icon-btn:active {
+background: var(--surface-2);
+}
+.icon-btn:disabled {
+opacity: .25;
+}
+.pb {
+height: 8px;
+background: var(--surface-2);
+border-radius: 999px;
+overflow: hidden;
+}
+.pb > div {
+height: 100%;
+background: var(--accent);
+border-radius: 999px;
+transition: width .35s ease;
+}
+.chk {
+width: 26px;
+height: 26px;
+border-radius: 999px;
+border: 2px solid var(--check-border);
+display: flex;
+align-items: center;
+justify-content: center;
+flex: none;
+color: var(--accent-ink);
+transition: background .15s, border-color .15s;
+}
+.chk.on {
+background: var(--accent);
+border-color: var(--accent);
+}
+.chk.pop {
+animation: pop .32s ease;
+}
+.chk.pop path {
+stroke-dasharray: 24;
+stroke-dashoffset: 24;
+animation: draw .28s .08s ease forwards;
+}
+.chk-hit {
+display: flex;
+align-items: center;
+justify-content: center;
+width: 44px;
+height: 44px;
+flex: none;
+border-radius: 999px;
+}
+.item {
+transition: background .15s, transform .1s;
+}
+.item:active {
+transform: scale(.99);
+}
+.nav-glass {
+background: var(--nav-bg);
+-webkit-backdrop-filter: blur(16px) saturate(1.4);
+backdrop-filter: blur(16px) saturate(1.4);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+.nav-glass {
+background: var(--surface);
+}
+}
+.tab {
+color: var(--text-muted);
+border-radius: 12px;
+transition: color .2s;
+}
+.tab-ico {
+display: flex;
+align-items: center;
+justify-content: center;
+width: 56px;
+height: 30px;
+border-radius: 999px;
+transition: background .2s;
+}
+.tab[aria-selected="true"] {
+color: var(--accent-soft);
+}
+.tab[aria-selected="true"] .tab-ico {
+background: rgba(16,185,129,.16);
+}
+@media (min-width: 48rem) {
+.tab-ico {
+width: 22px;
+height: 22px;
+}
+.tab[aria-selected="true"] {
+background: rgba(16,185,129,.14);
+}
+.tab[aria-selected="true"] .tab-ico {
+background: none;
+}
+}
+.datepick {
+position: relative;
+border-radius: 12px;
+min-height: 44px;
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+}
+.datepick input {
+position: absolute;
+inset: 0;
+width: 100%;
+height: 100%;
+opacity: 0;
+cursor: pointer;
+font-size: 16px;
+}
+.datepick input::-webkit-calendar-picker-indicator {
+position: absolute;
+inset: 0;
+width: 100%;
+height: 100%;
+cursor: pointer;
+}
+.datepick:focus-within {
+outline: 2px solid var(--accent);
+outline-offset: 2px;
+}
+.avatar-pick:focus-within {
+outline: 2px solid var(--accent);
+outline-offset: 3px;
+border-radius: 999px;
+}
+.sheet-ov {
+position: fixed;
+inset: 0;
+z-index: 50;
+display: flex;
+align-items: flex-end;
+justify-content: center;
+}
+.sheet-bg {
+position: absolute;
+inset: 0;
+background: var(--overlay);
+animation: fadein .25s ease both;
+transition: opacity .25s ease;
+}
+.sheet {
+position: relative;
+width: 100%;
+max-height: 88vh;
+max-height: 88dvh;
+display: flex;
+flex-direction: column;
+background: var(--surface);
+border: 1px solid var(--border-strong);
+border-bottom: 0;
+border-radius: 24px 24px 0 0;
+outline: none;
+animation: sheet-in .34s cubic-bezier(.32,.72,0,1) backwards;
+transition: transform .26s cubic-bezier(.32,.72,0,1), opacity .26s ease;
+}
+.sheet.dragging {
+transition: none;
+}
+.sheet-head {
+position: relative;
+flex: none;
+height: 56px;
+touch-action: none;
+cursor: grab;
+}
+.sheet-handle {
+position: absolute;
+top: 8px;
+left: 50%;
+width: 40px;
+height: 5px;
+margin-left: -20px;
+border-radius: 999px;
+background: var(--check-border);
+}
+.sheet-close {
+position: absolute;
+top: 8px;
+right: 12px;
+background: var(--surface-2);
+border-radius: 999px;
+}
+.sheet-body {
+overflow-y: auto;
+overscroll-behavior: contain;
+padding: 0 20px calc(20px + env(safe-area-inset-bottom));
+}
+.closing {
+pointer-events: none;
+}
+.closing .sheet-bg {
+animation: none;
+opacity: 0;
+}
+.closing .sheet {
+animation: none;
+transform: translateY(105%) !important;
+}
+@media (min-width: 48rem) {
+.sheet-ov {
+align-items: center;
+}
+.sheet {
+max-width: 28rem;
+border-bottom: 1px solid var(--border-strong);
+border-radius: 24px;
+animation-name: pop-in;
+}
+.sheet-handle {
+display: none;
+}
+.sheet-head {
+cursor: default;
+}
+.closing .sheet {
+transform: translateY(16px) scale(.97) !important;
+opacity: 0;
+}
+}
+.dlg-ov {
+position: fixed;
+inset: 0;
+z-index: 55;
+display: flex;
+align-items: center;
+justify-content: center;
+padding: 24px;
+}
+.dlg-ov.has-input {
+align-items: flex-start;
+padding-top: 16vh;
+}
+.dlg {
+position: relative;
+width: 100%;
+max-width: 22rem;
+max-height: 100%;
+overflow-y: auto;
+background: var(--surface);
+border: 1px solid var(--border-strong);
+border-radius: 20px;
+padding: 20px;
+box-shadow: 0 24px 60px rgba(0,0,0,.5);
+animation: pop-in .22s cubic-bezier(.32,.72,0,1) backwards;
+transition: transform .18s ease, opacity .18s ease;
+}
+.closing .dlg {
+animation: none;
+opacity: 0;
+transform: scale(.96);
+}
+#toast {
+position: fixed;
+left: 16px;
+right: 16px;
+top: calc(12px + env(safe-area-inset-top));
+z-index: 60;
+display: flex;
+justify-content: center;
+pointer-events: none;
+}
+.toast {
+position: relative;
+overflow: hidden;
+display: flex;
+align-items: center;
+gap: 12px;
+width: 100%;
+max-width: 24rem;
+padding: 12px 16px 15px 12px;
+background: var(--surface-2);
+border: 1px solid var(--border-strong);
+border-radius: 16px;
+box-shadow: 0 12px 32px rgba(0,0,0,.5);
+font-size: 14px;
+font-weight: 500;
+animation: toast-in .3s cubic-bezier(.32,.72,0,1) backwards;
+transition: opacity .2s, transform .2s;
+}
+.toast.out {
+opacity: 0;
+transform: translateY(-12px);
+}
+.toast-ico {
+display: flex;
+align-items: center;
+justify-content: center;
+flex: none;
+width: 28px;
+height: 28px;
+border-radius: 999px;
+color: var(--accent-soft);
+background: rgba(16,185,129,.16);
+}
+.toast.err .toast-ico {
+color: var(--danger-soft);
+background: rgba(248,113,113,.16);
+}
+.toast-bar {
+position: absolute;
+left: 0;
+bottom: 0;
+width: 100%;
+height: 3px;
+background: var(--accent);
+transform-origin: left;
+animation: shrink linear forwards;
+}
+.toast.err .toast-bar {
+background: var(--danger-soft);
+}
+@media (max-width: 22.49rem) {
+.days {
+margin-inline: -14px;
+}
+}
+.safe-b {
+padding-bottom: env(safe-area-inset-bottom);
+}
+.safe-t {
+padding-top: env(safe-area-inset-top);
+}
+.page-b {
+padding-bottom: calc(7rem + env(safe-area-inset-bottom));
+}
+@media (min-width: 48rem) {
+.page-b {
+padding-bottom: 2.5rem;
+}
+}
+.fade {
+animation: fade .25s ease;
+}
+.gray {
+filter: grayscale(1);
+}
+.noscroll::-webkit-scrollbar {
+display: none;
+}
+.noscroll {
+scrollbar-width: none;
+}
+}
+@keyframes fade {
+from {
+opacity: 0;
+transform: translateY(6px);
+}
+to {
+opacity: 1;
+transform: none;
+}
+}
+@keyframes fadein {
+from {
+opacity: 0;
+}
+to {
+opacity: 1;
+}
+}
+@keyframes pop {
+0% {
+transform: scale(1);
+}
+45% {
+transform: scale(1.15);
+}
+100% {
+transform: scale(1);
+}
+}
+@keyframes draw {
+to {
+stroke-dashoffset: 0;
+}
+}
+@keyframes sheet-in {
+from {
+transform: translateY(100%);
+}
+to {
+transform: none;
+}
+}
+@keyframes pop-in {
+from {
+opacity: 0;
+transform: translateY(12px) scale(.96);
+}
+to {
+opacity: 1;
+transform: none;
+}
+}
+@keyframes toast-in {
+from {
+opacity: 0;
+transform: translateY(-16px);
+}
+to {
+opacity: 1;
+transform: none;
+}
+}
+@keyframes shrink {
+from {
+transform: scaleX(1);
+}
+to {
+transform: scaleX(0);
+}
+}
+@media (prefers-reduced-motion: reduce) {
+.chk.pop, .chk.pop path, .sheet, .sheet-bg, .dlg, .toast {
+animation-duration: .01ms !important;
+animation-delay: 0s !important;
+transition-duration: .01ms !important;
+}
+}
+@property --tw-space-y-reverse {
+syntax: "*";
+inherits: false;
+initial-value: 0;
+}
+@property --tw-border-style {
+syntax: "*";
+inherits: false;
+initial-value: solid;
+}
+@property --tw-leading {
+syntax: "*";
+inherits: false;
+}
+@property --tw-font-weight {
+syntax: "*";
+inherits: false;
+}
+@property --tw-tracking {
+syntax: "*";
+inherits: false;
+}
+@property --tw-ordinal {
+syntax: "*";
+inherits: false;
+}
+@property --tw-slashed-zero {
+syntax: "*";
+inherits: false;
+}
+@property --tw-numeric-figure {
+syntax: "*";
+inherits: false;
+}
+@property --tw-numeric-spacing {
+syntax: "*";
+inherits: false;
+}
+@property --tw-numeric-fraction {
+syntax: "*";
+inherits: false;
+}
+@property --tw-shadow {
+syntax: "*";
+inherits: false;
+initial-value: 0 0 #0000;
+}
+@property --tw-shadow-color {
+syntax: "*";
+inherits: false;
+}
+@property --tw-shadow-alpha {
+syntax: "<percentage>";
+inherits: false;
+initial-value: 100%;
+}
+@property --tw-inset-shadow {
+syntax: "*";
+inherits: false;
+initial-value: 0 0 #0000;
+}
+@property --tw-inset-shadow-color {
+syntax: "*";
+inherits: false;
+}
+@property --tw-inset-shadow-alpha {
+syntax: "<percentage>";
+inherits: false;
+initial-value: 100%;
+}
+@property --tw-ring-color {
+syntax: "*";
+inherits: false;
+}
+@property --tw-ring-shadow {
+syntax: "*";
+inherits: false;
+initial-value: 0 0 #0000;
+}
+@property --tw-inset-ring-color {
+syntax: "*";
+inherits: false;
+}
+@property --tw-inset-ring-shadow {
+syntax: "*";
+inherits: false;
+initial-value: 0 0 #0000;
+}
+@property --tw-ring-inset {
+syntax: "*";
+inherits: false;
+}
+@property --tw-ring-offset-width {
+syntax: "<length>";
+inherits: false;
+initial-value: 0px;
+}
+@property --tw-ring-offset-color {
+syntax: "*";
+inherits: false;
+initial-value: #fff;
+}
+@property --tw-ring-offset-shadow {
+syntax: "*";
+inherits: false;
+initial-value: 0 0 #0000;
+}
+@layer properties {
+@supports ((-webkit-hyphens: none) and (not (margin-trim: inline))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) {
+*, ::before, ::after, ::backdrop {
+--tw-space-y-reverse: 0;
+--tw-border-style: solid;
+--tw-leading: initial;
+--tw-font-weight: initial;
+--tw-tracking: initial;
+--tw-ordinal: initial;
+--tw-slashed-zero: initial;
+--tw-numeric-figure: initial;
+--tw-numeric-spacing: initial;
+--tw-numeric-fraction: initial;
+--tw-shadow: 0 0 #0000;
+--tw-shadow-color: initial;
+--tw-shadow-alpha: 100%;
+--tw-inset-shadow: 0 0 #0000;
+--tw-inset-shadow-color: initial;
+--tw-inset-shadow-alpha: 100%;
+--tw-ring-color: initial;
+--tw-ring-shadow: 0 0 #0000;
+--tw-inset-ring-color: initial;
+--tw-inset-ring-shadow: 0 0 #0000;
+--tw-ring-inset: initial;
+--tw-ring-offset-width: 0px;
+--tw-ring-offset-color: #fff;
+--tw-ring-offset-shadow: 0 0 #0000;
+}
+}
+}
+</style><!-- /app-css -->
 </head>
 <body class="min-h-screen">
 
@@ -47,29 +1619,30 @@
     <div class="text-center mb-6">
       <div class="text-5xl mb-2">🔥</div>
       <h1 class="text-2xl font-bold">Constância</h1>
-      <p class="text-sm text-neutral-500">Evolução a dois, todos os dias.</p>
+      <p class="text-sm text-muted">Evolução a dois, todos os dias.</p>
     </div>
-    <input id="lEmail" type="email" autocomplete="email" placeholder="E-mail" required class="inp">
-    <input id="lPass" type="password" autocomplete="current-password" placeholder="Senha" required class="inp">
+    <input id="lEmail" aria-label="E-mail" type="email" autocomplete="email" placeholder="E-mail" required class="inp">
+    <input id="lPass" aria-label="Senha" type="password" autocomplete="current-password" placeholder="Senha" required class="inp">
     <button id="lBtn" class="btn w-full" type="submit">Entrar</button>
-    <p id="lErr" class="text-sm text-red-400 text-center min-h-[1.25rem]"></p>
+    <p id="lErr" role="alert" class="text-sm text-danger-soft text-center min-h-[1.25rem]"></p>
   </form>
 </div>
 
 <!-- APP -->
 <div id="app" class="hidden">
-  <nav id="nav" class="fixed bottom-0 inset-x-0 z-30 bg-[#0f0f0f] border-t border-[#262626] flex safe-b md:inset-x-auto md:left-0 md:top-0 md:w-48 md:h-full md:flex-col md:border-t-0 md:border-r md:p-3 md:gap-1"></nav>
+  <nav id="nav" aria-label="Navegação principal" class="nav-glass fixed bottom-0 inset-x-0 z-30 border-t border-line safe-b md:inset-x-auto md:left-0 md:top-0 md:w-48 md:h-full md:border-t-0 md:border-r md:p-3"></nav>
   <main class="md:ml-48 safe-t">
-    <div class="max-w-xl mx-auto px-4 pt-4 pb-28 md:pb-10">
+    <div class="max-w-xl mx-auto px-4 pt-4 page-b">
       <div id="lockbar"></div>
       <div id="banner"></div>
-      <div id="content" class="fade"></div>
+      <div id="content" role="tabpanel" class="fade"></div>
     </div>
   </main>
 </div>
 
 <div id="modal"></div>
-<div id="toast" class="fixed left-1/2 -translate-x-1/2 top-4 z-[60] hidden px-4 py-2 rounded-xl text-sm font-medium shadow-lg"></div>
+<div id="dialog"></div>
+<div id="toast" aria-live="polite"></div>
 
 <script>
 // ======================= CONFIGURAÇÃO SUPABASE =======================
@@ -81,7 +1654,8 @@ const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
 const S = {
   uid: null, email: '', profiles: [], habits: [], done: new Set(),
-  date: null, tab: 'today', note: '', noteSaved: '',
+  date: null, tab: 'today', note: '', noteSaved: '', noteReady: null, noteErr: false, noteOpen: false,
+  pending: new Map(), saveChain: Promise.resolve(), noteTimer: null, noteStatus: '', pop: null,
   goals: [], pv: 'me', px: null, nudges: [], modal: null,
   cool: 0, started: false, poll: null,
   filter: 'all', tasks: null, tdate: null, eg: null, orph: {}, prize: '',
@@ -112,14 +1686,115 @@ const round2 = x => Math.round(x * 100) / 100;
 const fmtDate = s => parseD(s).toLocaleDateString('pt-BR', { weekday: 'long', day: '2-digit', month: 'long' });
 const fmtShort = s => parseD(s).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' });
 
-let toastT;
+// ícones (Lucide, ISC) embutidos
+const ICONS = {
+  today: '<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>',
+  tasks: '<rect x="3" y="5" width="6" height="6" rx="1"/><path d="m3 17 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/>',
+  rank: '<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>',
+  goals: '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',
+  profile: '<circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/>',
+  flame: '<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>',
+  check: '<path d="M5 12l5 5L20 7"/>',
+  alert: '<path d="m21.73 18-8-14a2 2 0 0 0-3.46 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/>',
+  x: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+  down: '<path d="m6 9 6 6 6-6"/>',
+  left: '<path d="m15 18-6-6 6-6"/>',
+  right: '<path d="m9 18 6-6-6-6"/>'
+};
+const icon = (n, size = 20, sw = 2) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${ICONS[n]}</svg>`;
+
+let toastT, toastOut;
 function toast(msg, err) {
-  const t = $('toast');
-  t.textContent = msg;
-  t.className = 'fixed left-1/2 -translate-x-1/2 top-4 z-[60] px-4 py-2 rounded-xl text-sm font-medium shadow-lg ' + (err ? 'bg-red-500 text-white' : 'bg-emerald-500 text-black');
-  clearTimeout(toastT);
-  toastT = setTimeout(() => t.classList.add('hidden'), 2600);
+  const t = $('toast'), ms = err ? 4000 : 2800;
+  msg = String(msg).replace(/\s*✓$/, ''); // o ícone já indica o sucesso
+  clearTimeout(toastT); clearTimeout(toastOut);
+  t.innerHTML = `<div class="toast ${err ? 'err' : ''}"><span class="toast-ico">${icon(err ? 'alert' : 'check', 16, 2.5)}</span><span class="flex-1 min-w-0 break-words">${err ? '<span class="sr-only">Atenção: </span>' : ''}${esc(msg)}</span><span class="toast-bar" style="animation-duration:${ms}ms"></span></div>`;
+  toastT = setTimeout(() => {
+    if (t.firstElementChild) t.firstElementChild.classList.add('out');
+    toastOut = setTimeout(() => t.innerHTML = '', 220);
+  }, ms);
 }
+
+// ----------------------- foco e camadas -----------------------
+let sheetEl = null, dlg = null;
+function syncLayers() {
+  $('app').inert = !!(sheetEl || dlg);
+  $('modal').inert = !!dlg;
+  document.body.style.overflow = sheetEl || dlg ? 'hidden' : '';
+}
+// guarda o elemento focado para devolver o foco depois (mesmo que a tela seja redesenhada)
+function focusMemo() {
+  const el = document.activeElement;
+  if (!el || el === document.body) return () => {};
+  const sel = el.dataset.fk ? `[data-fk="${el.dataset.fk}"]` : el.getAttribute('onclick') ? `[onclick="${CSS.escape(el.getAttribute('onclick'))}"]` : null;
+  return () => {
+    const t = el.isConnected ? el : sel && document.querySelector(sel);
+    if (t) t.focus({ preventScroll: true });
+  };
+}
+// mantém o Tab dentro da camada aberta
+function trapTab(e, box) {
+  const f = [...box.querySelectorAll('button, input, select, textarea, [tabindex="0"]')].filter(x => !x.disabled && x.offsetParent !== null);
+  if (!f.length) return;
+  const first = f[0], last = f[f.length - 1], a = document.activeElement;
+  if (e.shiftKey && (a === first || !box.contains(a) || a === box)) { e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && (a === last || !box.contains(a))) { e.preventDefault(); first.focus(); }
+}
+document.addEventListener('keydown', e => {
+  if (dlg) {
+    if (e.key === 'Escape') { e.preventDefault(); dlg.done(null); }
+    else if (e.key === 'Tab') trapTab(e, dlg.el);
+  } else if (sheetEl) {
+    if (e.key === 'Escape') { e.preventDefault(); closeModal(); }
+    else if (e.key === 'Tab') trapTab(e, sheetEl);
+  }
+});
+
+// ----------------------- diálogos (no lugar de confirm/prompt) -----------------------
+// Retorna Promise: true (confirmação), número (input) ou null (cancelado).
+function openDialog({ title, message = '', ok = 'Confirmar', danger = false, number = null }) {
+  if (dlg) dlg.done(null);
+  return new Promise(resolve => {
+    const restore = focusMemo(), isNum = number !== null;
+    const el = document.createElement('div');
+    el.className = 'dlg-ov' + (isNum ? ' has-input' : '');
+    el.innerHTML = `
+      <div class="sheet-bg" data-cancel></div>
+      <form class="dlg" role="${isNum ? 'dialog' : 'alertdialog'}" aria-modal="true" aria-labelledby="dlgT" ${message ? 'aria-describedby="dlgM"' : ''} novalidate>
+        <h3 id="dlgT" class="text-lg font-bold break-words">${esc(title)}</h3>
+        ${message ? `<p id="dlgM" class="text-sm text-secondary mt-2 break-words">${esc(message)}</p>` : ''}
+        ${isNum ? `<input id="dlgIn" class="inp mt-4 text-center font-bold !text-2xl" type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" aria-label="Valor atual" value="${esc(String(number).replace('.', ','))}">
+          <p id="dlgErr" role="alert" class="text-xs text-danger-soft mt-1 min-h-4"></p>` : ''}
+        <div class="grid grid-cols-2 gap-2 mt-4">
+          <button type="button" class="btn-ghost" data-cancel>Cancelar</button>
+          <button type="submit" class="${danger ? 'btn-danger' : 'btn'}">${esc(ok)}</button>
+        </div>
+      </form>`;
+    const me_ = { el, done(v) {
+      if (dlg !== me_) return;
+      dlg = null;
+      el.classList.add('closing');
+      setTimeout(() => el.remove(), 200);
+      syncLayers(); restore(); resolve(v);
+    } };
+    el.addEventListener('click', e => { if (e.target.closest('[data-cancel]')) me_.done(null); });
+    el.querySelector('form').addEventListener('submit', e => {
+      e.preventDefault();
+      if (!isNum) return me_.done(true);
+      const raw = el.querySelector('#dlgIn').value.trim().replace(',', '.');
+      const n = Number(raw);
+      if (!raw || !Number.isFinite(n) || n < 0) { el.querySelector('#dlgErr').textContent = 'Digite um número válido.'; return; }
+      me_.done(n);
+    });
+    dlg = me_;
+    $('dialog').appendChild(el);
+    syncLayers();
+    // foco imediato (dentro do toque) para o teclado numérico abrir no celular
+    const f = el.querySelector(isNum ? '#dlgIn' : 'button[data-cancel]');
+    f.focus(); if (isNum) f.select();
+  });
+}
+const confirmDelete = (title, message) => openDialog({ title, message, ok: 'Excluir', danger: true });
 
 async function fetchAll(mk) {
   let out = [], from = 0;
@@ -141,6 +1816,7 @@ const activeHabits = uid => S.habits.filter(h => h.user_id === uid && h.active);
 const habitById = id => S.habits.find(h => h.id === id);
 const ALL_DAYS = [0,1,2,3,4,5,6];
 const DL = ['D','S','T','Q','Q','S','S'];
+const DAY_NAMES = ['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
 const dow = s => parseD(s).getDay();
 const scheduled = (uid, date) => activeHabits(uid).filter(h => (h.days_of_week || ALL_DAYS).includes(dow(date)));
 const habDay = h => h.created_at ? ymd(new Date(h.created_at)) : '0000-00-00';
@@ -424,10 +2100,10 @@ function summaryDue() {
 function summaryCardHTML() {
   const due = summaryDue();
   if (!due) return '';
-  return `<button onclick="openSummary('${due}')" class="item w-full card px-4 py-3 text-left flex items-center gap-3 border-emerald-500/30 bg-emerald-500/5">
+  return `<button onclick="openSummary('${due}')" class="item w-full card px-4 py-3 text-left flex items-center gap-3 border-accent/30 bg-accent/5">
     <span class="text-2xl">📊</span>
-    <span class="flex-1 text-sm"><b>Seu resumo semanal está pronto</b><br><span class="text-xs text-neutral-400">${esc(fmtRange(due))} · toque para ver</span></span>
-    <span class="text-neutral-500">›</span>
+    <span class="flex-1 text-sm"><b>Seu resumo semanal está pronto</b><br><span class="text-xs text-secondary">${esc(fmtRange(due))} · toque para ver</span></span>
+    <span class="text-muted">›</span>
   </button>`;
 }
 function openSummary(ws) {
@@ -455,7 +2131,7 @@ function summaryHTML() {
   if (res) {
     const w = ps.find(p => p.id === res.winner_id);
     head = w ? `👑 <b>${esc(w.name || 'Sem nome')}</b> venceu a semana` : '🤝 Semana empatada';
-    if (res.prize) head += `<div class="text-xs text-neutral-400 mt-1">🎁 ${esc(res.prize)}</div>`;
+    if (res.prize) head += `<div class="text-xs text-secondary mt-1">🎁 ${esc(res.prize)}</div>`;
   } else if (ws === cur && sums.length === 2) {
     const sc = {}; sums.forEach(x => sc[x.p.id] = { pct: x.s.pct, wk: x.s.wk });
     const w = ps.find(p => p.id === pickWinner(sc));
@@ -467,15 +2143,15 @@ function summaryHTML() {
   }
 
   const delta = s => {
-    if (s.prev === null) return '<span class="text-neutral-500">primeira semana</span>';
+    if (s.prev === null) return '<span class="text-muted">primeira semana</span>';
     const d = s.pct - s.prev;
-    const dt = d > 0 ? `<span class="text-emerald-400">▲ +${d} pts</span>` : d < 0 ? `<span class="text-red-400">▼ ${d} pts</span>` : '<span class="text-neutral-400">= igual</span>';
-    return dt + ' <span class="text-neutral-500">vs semana anterior (' + s.prev + '%)</span>';
+    const dt = d > 0 ? `<span class="text-accent-soft">▲ +${d} pts</span>` : d < 0 ? `<span class="text-danger-soft">▼ ${d} pts</span>` : '<span class="text-secondary">= igual</span>';
+    return dt + ' <span class="text-muted">vs semana anterior (' + s.prev + '%)</span>';
   };
   const bars = s => `<div class="flex gap-1.5 items-end h-16 mt-3">${s.days.map(d => `
     <div class="flex-1 h-full flex flex-col items-center gap-1">
-      <div class="w-full flex-1 bg-[#1f1f1f] rounded-md flex items-end overflow-hidden"><div style="height:${d.fut ? 0 : Math.round(d.p * 100)}%;background:#10B981" class="w-full"></div></div>
-      <span class="text-[10px] ${d.d === t ? 'text-emerald-400 font-bold' : 'text-neutral-500'}">${DL[dow(d.d)]}</span>
+      <div class="w-full flex-1 bg-surface-2 rounded-md flex items-end overflow-hidden"><div style="height:${d.fut ? 0 : Math.round(d.p * 100)}%;background:var(--accent)" class="w-full"></div></div>
+      <span class="text-xs ${d.d === t ? 'text-accent-soft font-bold' : 'text-muted'}">${DL[dow(d.d)]}</span>
     </div>`).join('')}</div>`;
   const insight = s => s.pct >= 90 ? 'Semana excelente. Mantém esse ritmo 🔥' : s.pct >= 70 ? 'Boa semana. Falta pouco para a perfeição 💪' : s.pct >= 50 ? 'Dá para melhorar. Escolha um hábito para focar na próxima.' : 'Semana difícil. O recomeço é na próxima segunda 🌱';
   const wdName = d => parseD(d).toLocaleDateString('pt-BR', { weekday: 'long' });
@@ -485,19 +2161,19 @@ function summaryHTML() {
   const mainCard = `
     <div class="card p-4 mb-3">
       <div class="flex items-center gap-3 mb-1">${av(mine.p, 40)}<div class="flex-1 min-w-0"><div class="font-semibold truncate">${esc(mine.p.name || 'Você')}</div><div class="text-xs">${delta(m)}</div></div>
-        <div class="text-3xl font-bold text-emerald-400">${m.pct}%</div></div>
+        <div class="text-3xl font-bold text-accent-soft">${m.pct}%</div></div>
       ${bars(m)}
-      <div class="grid grid-cols-3 gap-2 mt-4 text-center">
-        <div class="bg-[#0f0f0f] rounded-xl py-2.5 px-1"><div class="text-lg font-bold">${m.wk}</div><div class="text-[10px] text-neutral-500">💪 treinos</div></div>
-        <div class="bg-[#0f0f0f] rounded-xl py-2.5 px-1"><div class="text-sm font-bold capitalize truncate">${m.best ? esc(wdName(m.best.d).replace('-feira', '')) : '—'}</div><div class="text-[10px] text-neutral-500">⭐ melhor dia${m.best ? ' · ' + Math.round(m.best.p * 100) + '%' : ''}</div></div>
-        <div class="bg-[#0f0f0f] rounded-xl py-2.5 px-1"><div class="text-sm font-bold truncate px-1">${m.missed ? esc(m.missed.title) : 'Nenhum 🎉'}</div><div class="text-[10px] text-neutral-500">⚠️ mais falho${m.missed ? ' · ' + m.missed.done + '/' + m.missed.total : ''}</div></div>
+      <div class="grid grid-cols-3 gap-2 mt-4 text-center leading-snug">
+        <div class="bg-surface-2 rounded-xl py-2.5 px-1"><div class="text-lg font-bold">${m.wk}</div><div class="text-xs text-muted">💪 treinos</div></div>
+        <div class="bg-surface-2 rounded-xl py-2.5 px-1"><div class="text-sm font-bold capitalize truncate">${m.best ? esc(wdName(m.best.d).replace('-feira', '')) : '—'}</div><div class="text-xs text-muted">⭐ melhor dia${m.best ? ' · ' + Math.round(m.best.p * 100) + '%' : ''}</div></div>
+        <div class="bg-surface-2 rounded-xl py-2.5 px-1"><div class="text-sm font-bold truncate px-1">${m.missed ? esc(m.missed.title) : 'Nenhum 🎉'}</div><div class="text-xs text-muted">⚠️ mais falho${m.missed ? ' · ' + m.missed.done + '/' + m.missed.total : ''}</div></div>
       </div>
-      <p class="text-xs text-neutral-400 mt-3">${insight(m)}</p>
+      <p class="text-xs text-secondary mt-3">${insight(m)}</p>
     </div>`;
   const otherCard = other ? `
     <div class="card p-4">
       <div class="flex items-center gap-3">${av(other.p, 36)}<div class="flex-1 min-w-0"><div class="font-semibold truncate">${esc(other.p.name || 'Parceiro(a)')}</div><div class="text-xs">${delta(other.s)}</div></div>
-        <div class="text-right"><div class="text-2xl font-bold text-emerald-400">${other.s.pct}%</div><div class="text-[10px] text-neutral-500">💪 ${other.s.wk} treinos</div></div></div>
+        <div class="text-right"><div class="text-2xl font-bold text-accent-soft">${other.s.pct}%</div><div class="text-xs text-muted">💪 ${other.s.wk} treinos</div></div></div>
     </div>` : '';
 
   const minW = (() => { let mw = cur; for (const p of S.profiles) { const f = firstDate(p.id); if (f && weekStart(f) < mw) mw = weekStart(f); } return mw; })();
@@ -505,9 +2181,9 @@ function summaryHTML() {
   return `
     <h3 class="text-lg font-bold mb-3">📊 Resumo semanal</h3>
     <div class="flex items-center justify-between gap-2 mb-3">
-      <button onclick="shiftSummary(-1)" ${canPrev ? '' : 'disabled'} class="btn-ghost w-10 h-10 flex items-center justify-center ${canPrev ? '' : 'opacity-30'}">‹</button>
-      <div class="flex-1 text-center"><div class="font-semibold">${esc(fmtRange(ws))}</div><div class="text-[11px] text-neutral-500">${ws === cur ? 'semana atual' : ws === addDays(cur, -7) ? 'semana passada' : 'segunda a domingo'}</div></div>
-      <button onclick="shiftSummary(1)" ${canNext ? '' : 'disabled'} class="btn-ghost w-10 h-10 flex items-center justify-center ${canNext ? '' : 'opacity-30'}">›</button>
+      <button onclick="shiftSummary(-1)" data-fk="sw-p" aria-label="Semana anterior" ${canPrev ? '' : 'disabled'} class="btn-ghost w-11 h-11 !p-0 flex items-center justify-center ${canPrev ? '' : 'opacity-30'}">‹</button>
+      <div class="flex-1 text-center"><div class="font-semibold">${esc(fmtRange(ws))}</div><div class="text-xs text-muted">${ws === cur ? 'semana atual' : ws === addDays(cur, -7) ? 'semana passada' : 'segunda a domingo'}</div></div>
+      <button onclick="shiftSummary(1)" data-fk="sw-n" aria-label="Próxima semana" ${canNext ? '' : 'disabled'} class="btn-ghost w-11 h-11 !p-0 flex items-center justify-center ${canNext ? '' : 'opacity-30'}">›</button>
     </div>
     <div class="text-sm text-center mb-3">${head}</div>
     ${mainCard}${otherCard}`;
@@ -594,7 +2270,7 @@ async function checkAchievements(quiet) {
 }
 
 function achSection(p, isMe) {
-  if (!S.extrasOk) return `<div class="card p-4 mb-4"><h3 class="font-semibold text-sm mb-1">🏅 Conquistas</h3><p class="text-sm text-neutral-500">Indisponível: rode a migração SQL <code>migracao-semana-conquistas.sql</code> no Supabase.</p></div>`;
+  if (!S.extrasOk) return `<div class="card p-4 mb-4"><h3 class="font-semibold text-sm mb-1">🏅 Conquistas</h3><p class="text-sm text-muted">Indisponível: rode a migração SQL <code>migracao-semana-conquistas.sql</code> no Supabase.</p></div>`;
   const got = new Map(S.ach.filter(a => a.user_id === p.id).map(a => [a.key, a.unlocked_at]));
   if (isMe && !S.astats) S.astats = achStats(S.uid);
   const st = isMe ? S.astats : null;
@@ -603,26 +2279,26 @@ function achSection(p, isMe) {
   items.sort((x, y) => (y.on - x.on) || (x.on ? (x.at < y.at ? 1 : -1) : ratio(y) - ratio(x)));
   const n = items.filter(x => x.on).length;
   const card = x => `
-    <div class="card p-3 ${x.on ? 'border-emerald-500/40 bg-emerald-500/5' : 'opacity-60'}">
+    <div class="card p-3 ${x.on ? 'border-accent/40 bg-accent/5' : ''}">
       <div class="flex items-center gap-2">
-        <span class="text-2xl ${x.on ? '' : 'gray'}">${x.a.e}</span>
-        <div class="min-w-0"><div class="text-sm font-semibold truncate">${esc(x.a.t)}</div><div class="text-[11px] text-neutral-500 leading-tight">${esc(x.a.d)}</div></div>
+        <span class="text-2xl ${x.on ? '' : 'gray opacity-60'}" aria-hidden="true">${x.a.e}</span>
+        <div class="min-w-0"><div class="text-sm font-semibold truncate ${x.on ? '' : 'text-secondary'}">${esc(x.a.t)}</div><div class="text-xs text-muted leading-tight">${esc(x.a.d)}</div></div>
       </div>
-      ${x.on ? `<div class="text-[10px] text-emerald-400 mt-2">Desbloqueada em ${esc(fmtShort(ymd(new Date(x.at))))}</div>`
-        : x.pr ? `<div class="pb mt-2"><div style="width:${Math.round(ratio(x) * 100)}%"></div></div><div class="text-[10px] text-neutral-500 mt-1">${Math.min(Math.floor(x.pr[0]), x.pr[1])}/${x.pr[1]}</div>` : ''}
+      ${x.on ? `<div class="text-xs text-accent-soft mt-2">Desbloqueada em ${esc(fmtShort(ymd(new Date(x.at))))}</div>`
+        : x.pr ? `<div class="pb mt-2"><div style="width:${Math.round(ratio(x) * 100)}%"></div></div><div class="text-xs text-muted mt-1">${Math.min(Math.floor(x.pr[0]), x.pr[1])}/${x.pr[1]}</div>` : ''}
     </div>`;
   return `
     <div class="mb-4">
-      <div class="flex items-center justify-between mb-2"><h3 class="font-semibold text-sm">🏅 Conquistas</h3><span class="text-xs text-neutral-500">${n}/${ACH.length}</span></div>
+      <div class="flex items-center justify-between mb-2"><h3 class="font-semibold text-sm">🏅 Conquistas</h3><span class="text-xs text-muted">${n}/${ACH.length}</span></div>
       <div class="grid grid-cols-2 gap-2">${items.map(card).join('')}</div>
     </div>`;
 }
 
 function av(p, size) {
   const s = size || 48;
-  if (p && p.avatar_url) return `<img src="${esc(p.avatar_url)}" alt="" style="width:${s}px;height:${s}px" class="rounded-full object-cover border border-[#262626] flex-none">`;
+  if (p && p.avatar_url) return `<img src="${esc(p.avatar_url)}" alt="" style="width:${s}px;height:${s}px" class="rounded-full object-cover border border-line-strong flex-none">`;
   const ini = esc(((p && p.name) || '?').trim().charAt(0).toUpperCase());
-  return `<div style="width:${s}px;height:${s}px;font-size:${Math.round(s/2.3)}px" class="rounded-full bg-[#1f1f1f] border border-[#262626] flex items-center justify-center font-bold text-emerald-400 flex-none">${ini}</div>`;
+  return `<div style="width:${s}px;height:${s}px;font-size:${Math.round(s/2.3)}px" class="rounded-full bg-surface-2 border border-line-strong flex items-center justify-center font-bold text-accent-soft flex-none">${ini}</div>`;
 }
 
 // ----------------------- AUTH -----------------------
@@ -648,9 +2324,13 @@ function stopApp() {
   S.results = []; S.ach = []; S.astats = null; S.extrasOk = false; S.settledFor = null;
   S.cats = []; S.catsOk = false; S.filter = 'all';
   clearInterval(S.poll);
+  clearTimeout(S.noteTimer); S.pending.clear(); S.noteReady = null; S.modal = null; S.eg = null;
+  if (dlg) dlg.done(null);
+  sheetEl = null;
   $('app').classList.add('hidden');
   $('login').classList.remove('hidden');
   $('modal').innerHTML = '';
+  syncLayers();
 }
 
 async function start(user) {
@@ -661,6 +2341,7 @@ async function start(user) {
   S.date = today();
   S.tab = 'today';
   S.pv = 'me';
+  S.noteOpen = false;
   $('login').classList.add('hidden');
   $('app').classList.remove('hidden');
   try {
@@ -677,8 +2358,10 @@ async function start(user) {
   }
 }
 
+window.addEventListener('pagehide', () => flushNote());
 document.addEventListener('visibilitychange', () => {
-  if (document.hidden || !S.uid) return;
+  if (document.hidden) { flushNote(); return; }
+  if (!S.uid) return;
   loadNudges();
   if (S.settledFor !== weekStart(today())) bootExtras(); // virou a semana com o app aberto
 });
@@ -717,16 +2400,24 @@ async function loadNudges() {
 
 async function loadNote() {
   const d = S.date;
-  const { data } = await sb.from('daily_notes').select('content').eq('user_id', S.uid).eq('note_date', d).maybeSingle();
+  S.noteReady = null; S.noteErr = false; S.noteStatus = '';
+  await S.saveChain;
+  const { data, error } = await sb.from('daily_notes').select('content').eq('user_id', S.uid).eq('note_date', d).maybeSingle();
   if (d !== S.date) return;
-  S.note = (data && data.content) || '';
-  S.noteSaved = S.note;
+  // se a leitura falhar, a edição fica bloqueada para o salvamento automático não sobrescrever a nota
+  if (error && !S.pending.has(d)) { S.noteErr = true; return; }
+  S.noteSaved = (data && data.content) || '';
+  S.note = S.pending.has(d) ? S.pending.get(d) : S.noteSaved;
+  S.noteStatus = S.pending.has(d) ? 'error' : '';
+  S.noteReady = d;
 }
+async function retryNote() { const p = loadNote(); render(); await p; if (S.tab === 'today') render(); }
 
 async function loadPx() {
   const p = viewProfile();
   if (!p) { S.px = null; if (S.tab === 'profile') render(); return; }
   const id = p.id;
+  await S.saveChain;
   const [w, n] = await Promise.all([
     sb.from('weight_logs').select('weight,logged_at').eq('user_id', id).order('logged_at').order('created_at'),
     sb.from('daily_notes').select('content,note_date').eq('user_id', id).neq('content', '').order('note_date', { ascending: false }).limit(7)
@@ -738,9 +2429,10 @@ async function loadPx() {
 }
 
 // ----------------------- NAVEGAÇÃO / RENDER -----------------------
-const TABS = [['today', 'Hoje', '✅'], ['tasks', 'Tarefas', '📋'], ['rank', 'Ranking', '🏆'], ['goals', 'Metas', '🎯'], ['profile', 'Perfil', '👤']];
+const TABS = [['today', 'Hoje'], ['tasks', 'Tarefas'], ['rank', 'Ranking'], ['goals', 'Metas'], ['profile', 'Perfil']];
 
 function setTab(t) {
+  flushNote();
   S.tab = t;
   if (t === 'rank') Promise.all([loadPrize(), loadExtras()]).then(() => { if (S.tab === 'rank') render(); });
   if (t === 'profile') { S.px = null; loadPx(); loadExtras().then(() => { if (S.tab === 'profile') render(); }); }
@@ -749,13 +2441,37 @@ function setTab(t) {
   window.scrollTo(0, 0);
 }
 
+// a barra é montada uma vez só (preserva o foco do teclado); depois só muda o item ativo
 function renderNav() {
-  $('nav').innerHTML =
-    `<div class="hidden md:block px-3 py-4 text-lg font-bold">🔥 Constância</div>` +
-    TABS.map(([k, l, i]) => `
-      <button onclick="setTab('${k}')" class="flex-1 md:flex-none flex flex-col md:flex-row items-center md:gap-3 gap-0.5 py-2.5 md:px-3 md:rounded-xl text-xs md:text-sm font-semibold transition ${S.tab === k ? 'text-emerald-400 md:bg-[#1a1a1a]' : 'text-neutral-500'}">
-        <span class="text-xl md:text-lg">${i}</span><span>${l}</span>
-      </button>`).join('');
+  const nav = $('nav');
+  if (!nav.firstElementChild) {
+    nav.innerHTML =
+      `<div class="hidden md:flex items-center gap-2 px-3 py-4 text-lg font-bold"><span class="text-accent-soft">${icon('flame', 22)}</span>Constância</div>
+      <div role="tablist" aria-label="Seções" onkeydown="navKeys(event)" class="flex px-1 py-1 md:flex-col md:gap-1 md:p-0">` +
+      TABS.map(([k, l]) => `
+        <button type="button" role="tab" id="tab-${k}" aria-controls="content" onclick="setTab('${k}')" class="tab flex-1 md:flex-none min-h-14 md:min-h-11 flex flex-col md:flex-row items-center justify-center md:justify-start md:gap-3 gap-0.5 md:px-3 text-xs md:text-sm font-semibold">
+          <span class="tab-ico">${icon(k, 22)}</span><span>${l}</span>
+        </button>`).join('') + '</div>';
+  }
+  for (const [k] of TABS) {
+    const b = $('tab-' + k), on = S.tab === k;
+    b.setAttribute('aria-selected', on);
+    b.tabIndex = on ? 0 : -1;
+  }
+  $('content').setAttribute('aria-labelledby', 'tab-' + S.tab);
+}
+function navKeys(e) {
+  let i = TABS.findIndex(([k]) => 'tab-' + k === e.target.id);
+  if (i < 0) return;
+  const n = TABS.length;
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown') i = (i + 1) % n;
+  else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') i = (i + n - 1) % n;
+  else if (e.key === 'Home') i = 0;
+  else if (e.key === 'End') i = n - 1;
+  else return;
+  e.preventDefault();
+  setTab(TABS[i][0]);
+  $('tab-' + TABS[i][0]).focus();
 }
 
 function renderBanner() {
@@ -765,9 +2481,9 @@ function renderBanner() {
   const sender = S.profiles.find(p => p.id === last.sender_id);
   const extra = S.nudges.length > 1 ? ` (${S.nudges.length}x)` : '';
   b.innerHTML = `
-    <div class="mb-4 flex items-center gap-3 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 fade">
+    <div class="mb-4 flex items-center gap-3 rounded-2xl border border-accent/30 bg-accent/10 px-4 py-3 fade">
       <div class="flex-1 text-sm">🔥 <b>${esc(sender ? sender.name : 'Seu parceiro')}</b> te mandou um incentivo hoje!${extra}</div>
-      <button onclick="dismissNudges()" class="text-xs font-semibold text-emerald-300 px-3 py-1.5 rounded-lg bg-emerald-500/15">Dispensar</button>
+      <button onclick="dismissNudges()" class="min-h-11 text-xs font-semibold text-accent-soft px-3 rounded-xl bg-accent/15">Dispensar</button>
     </div>`;
 }
 
@@ -785,7 +2501,11 @@ function render() {
   renderNav();
   renderBanner();
   const views = { today: vToday, tasks: vTasks, rank: vRank, goals: vGoals, profile: vProfile };
+  const a = document.activeElement;
+  const typing = a && a.id === 'noteIn' ? [a.selectionStart, a.selectionEnd] : null;
   $('content').innerHTML = views[S.tab]();
+  S.pop = null; // a animação do check roda só no desenho logo após o toque
+  if (typing && $('noteIn')) { const n = $('noteIn'); n.focus({ preventScroll: true }); n.setSelectionRange(...typing); }
   tickLock();
 }
 
@@ -802,59 +2522,46 @@ function vToday() {
   const isT = S.date === today();
   const item = h => {
     const on = h.done;
-    if (!h.id) return `<div class="w-full flex items-center gap-3 px-4 py-2.5 rounded-2xl border border-[#1f1f1f] opacity-60">
-      <span class="chk on" style="width:20px;height:20px"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#04130D" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span>
-      <span class="flex-1 text-sm text-neutral-500">${esc(h.title)}</span>
-      <span class="text-[10px] text-neutral-600">removido</span>
+    if (!h.id) return `<div class="w-full flex items-center gap-3 px-4 py-2.5 rounded-2xl border border-line">
+      <span class="chk on" style="width:20px;height:20px">${icon('check', 11, 4)}</span>
+      <span class="flex-1 text-sm text-muted">${esc(h.title)}</span>
+      <span class="text-xs text-muted">removido</span>
     </div>`;
-    return `<button onclick="toggleHabit('${h.id}')" class="item w-full flex items-center gap-3 text-left card px-4 py-3.5 ${on ? 'border-emerald-500/40 bg-emerald-500/5' : ''} ${S.date < START_DATE ? 'opacity-60' : ''}">
-      <span class="chk ${on ? 'on' : ''}">${on ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#04130D" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>' : ''}</span>
-      <span class="flex-1 ${on ? 'text-neutral-400 line-through decoration-neutral-600' : ''}">${esc(h.title)}</span>
+    return `<button onclick="toggleHabit('${h.id}')" data-fk="h-${h.id}" aria-pressed="${on}" class="item w-full flex items-center gap-3 text-left card px-4 py-3.5 ${S.date < START_DATE ? 'opacity-70' : ''}">
+      ${chkHTML(on, h.id)}
+      <span class="flex-1 ${on ? 'text-muted' : ''}">${esc(h.title)}</span>
     </button>`;
   };
   const section = g => {
     const d = g.items.filter(i => i.done).length;
     return `
     <section>
-      <h2 class="text-xs uppercase tracking-wider text-neutral-500 font-semibold mb-2">${esc(g.c.emoji || '')} ${esc(g.c.name)}${g.items.length ? ` <span class="normal-case tracking-normal text-neutral-600">· ${d}/${g.items.length}</span>` : ''}</h2>
-      <div class="space-y-2">${g.items.length ? g.items.map(item).join('') : '<div class="card px-4 py-4 text-sm text-neutral-500">Nada programado nesta categoria para este dia. Use “Gerenciar” para ajustar.</div>'}</div>
+      <h2 class="text-xs uppercase tracking-wider text-muted font-semibold mb-2">${esc(g.c.emoji || '')} ${esc(g.c.name)}${g.items.length ? ` <span class="normal-case tracking-normal text-muted">· ${d}/${g.items.length}</span>` : ''}</h2>
+      <div class="space-y-2">${g.items.length ? g.items.map(item).join('') : '<div class="card px-4 py-4 text-sm text-muted">Nada programado nesta categoria para este dia. Use “Gerenciar” para ajustar.</div>'}</div>
     </section>`;
   };
   const pills = [['all', 'Tudo'], ...cats.map(c => [c.id, ((c.emoji || '') + ' ' + c.name).trim()])].map(([k, l]) =>
-    `<button onclick="setFilter('${k}')" class="flex-none whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-semibold border transition ${S.filter === k ? 'bg-emerald-500 text-black border-emerald-500' : 'bg-[#141414] text-neutral-400 border-[#262626]'}">${esc(l)}</button>`).join('');
+    `<button onclick="setFilter('${k}')" aria-pressed="${S.filter === k}" class="flex-none whitespace-nowrap min-h-11 min-w-11 px-4 rounded-full text-xs font-semibold border transition ${S.filter === k ? 'bg-accent text-accent-ink border-accent' : 'bg-surface text-secondary border-line-strong'}">${esc(l)}</button>`).join('');
   return `
   <div class="space-y-5">
-    <div class="flex items-center justify-between gap-2">
-      <button onclick="shiftDate(-1)" class="btn-ghost w-11 h-11 flex items-center justify-center text-lg">‹</button>
-      <div class="flex-1 text-center">
-        <div class="font-semibold capitalize">${isT ? 'Hoje' : esc(fmtDate(S.date))}</div>
-        <input type="date" value="${S.date}" max="${today()}" onchange="setDate(this.value)" class="bg-transparent text-xs text-neutral-500 text-center outline-none">
-      </div>
-      <button onclick="shiftDate(1)" ${isT ? 'disabled' : ''} class="btn-ghost w-11 h-11 flex items-center justify-center text-lg ${isT ? 'opacity-30' : ''}">›</button>
-    </div>
+    ${dateNav(S.date, { shift: 'shiftDate', set: 'setDate', max: today(), noNext: isT })}
 
     ${summaryCardHTML()}
 
     <div class="card p-4">
       <div class="flex items-end justify-between mb-2">
-        <span class="text-sm text-neutral-400">Progresso do dia</span>
-        <span class="text-2xl font-bold text-emerald-400">${pct}%</span>
+        <span class="text-sm text-secondary">Progresso do dia</span>
+        <span class="text-2xl font-bold text-accent-soft">${pct}%</span>
       </div>
       <div class="pb"><div style="width:${pct}%"></div></div>
-      <div class="text-xs text-neutral-500 mt-2">${dn} de ${hs.length} concluídos</div>
+      <div class="text-xs text-muted mt-2">${dn} de ${hs.length} concluídos</div>
     </div>
 
-    <div class="card p-4">
-      <label class="text-xs uppercase tracking-wider text-neutral-500 font-semibold">📝 Nota do dia</label>
-      <div class="flex gap-2 mt-2 items-start">
-        <textarea rows="2" maxlength="500" oninput="S.note=this.value" placeholder="Como foi o dia/treino?" class="inp flex-1 resize-none" ${S.date < START_DATE ? 'disabled' : ''}>${esc(S.note)}</textarea>
-        <button onclick="saveNote()" class="btn">Salvar</button>
-      </div>
-    </div>
+    ${noteBlock()}
 
-    <div class="flex gap-2 overflow-x-auto noscroll -mx-4 px-4">${pills}</div>
+    <div role="group" aria-label="Filtrar por categoria" class="flex gap-2 overflow-x-auto noscroll -mx-4 px-4 py-0.5">${pills}</div>
 
-    ${shown.length ? shown.map(section).join('') : '<div class="card px-4 py-4 text-sm text-neutral-500">Nada programado para este dia. Use “Gerenciar” para ajustar.</div>'}
+    ${shown.length ? shown.map(section).join('') : '<div class="card px-4 py-4 text-sm text-muted">Nada programado para este dia. Use “Gerenciar” para ajustar.</div>'}
 
     <button onclick="openModal('manage')" class="btn-ghost w-full">+ Gerenciar Categorias/Hábitos</button>
   </div>`;
@@ -862,13 +2569,111 @@ function vToday() {
 
 function setFilter(f) { S.filter = f; render(); }
 
+// check com "pop" e traço desenhado quando acaba de ser marcado
+const chkHTML = (on, id) => `<span class="chk ${on ? 'on' : ''} ${on && S.pop === id ? 'pop' : ''}">${on ? icon('check', 14, 4) : ''}</span>`;
+
+// navegação por data: o seletor nativo fica invisível sobre o título
+function dateNav(date, { shift, set, max, noNext }) {
+  const isT = date === today();
+  const full = parseD(date).toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' });
+  const title = isT ? 'Hoje' : parseD(date).toLocaleDateString('pt-BR', { weekday: 'long' });
+  const sub = parseD(date).toLocaleDateString('pt-BR', isT ? { weekday: 'long', day: 'numeric', month: 'long' } : { day: 'numeric', month: 'long' });
+  return `
+    <div class="flex items-center justify-between gap-2">
+      <button onclick="${shift}(-1)" aria-label="Dia anterior" data-fk="prev" class="btn-ghost w-11 h-11 !p-0 flex items-center justify-center">${icon('left')}</button>
+      <div class="datepick flex-1 min-w-0">
+        <div class="font-semibold first-letter:uppercase flex items-center gap-1" aria-hidden="true"><span class="first-letter:uppercase">${esc(title)}</span>${icon('down', 16)}</div>
+        <div class="text-xs text-muted" aria-hidden="true">${esc(sub)}</div>
+        <input type="date" data-fk="date" value="${date}" ${max ? `max="${max}"` : ''} aria-label="Escolher data. Selecionada: ${esc(full)}" onclick="openPicker(this)" onchange="${set}(this.value)">
+      </div>
+      <button onclick="${shift}(1)" aria-label="Próximo dia" data-fk="next" ${noNext ? 'disabled' : ''} class="btn-ghost w-11 h-11 !p-0 flex items-center justify-center ${noNext ? 'opacity-30' : ''}">${icon('right')}</button>
+    </div>`;
+}
+function openPicker(el) { try { el.showPicker(); } catch (e) {} }
+
+// ----- nota do dia: recolhida por padrão, salvamento automático -----
+const NOTE_STATUS = { saving: 'salvando…', saved: '✓ salvo', error: 'não salvo' };
+const noteStatusHTML = () => `<span id="noteStatus" role="status" class="text-xs flex-none ${S.noteStatus === 'error' ? 'text-danger-soft' : 'text-muted'}">${NOTE_STATUS[S.noteStatus] || ''}</span>`;
+function setNoteStatus(v) {
+  S.noteStatus = v;
+  const el = $('noteStatus');
+  if (el) el.outerHTML = noteStatusHTML();
+}
+function noteBlock() {
+  const row = (label, click, extra = '', attrs = '') => `
+    <button onclick="${click}" data-fk="note" ${attrs} class="item card w-full min-h-12 px-4 flex items-center gap-3 text-left text-sm">
+      <span aria-hidden="true">📝</span><span class="flex-1 min-w-0 truncate text-muted">${label}</span>${extra}
+    </button>`;
+  if (S.date < START_DATE) return row('Notas liberam em 01/12', 'blockedMsg()');
+  if (S.noteErr) return row('Não carregou a nota. Tocar para tentar de novo', 'retryNote()');
+  if (S.noteReady !== S.date) return row('Carregando nota…', '', '', 'disabled');
+  if (!S.noteOpen) {
+    const t = S.note.trim();
+    return row(t ? `<span class="text-fg">${esc(t.replace(/\s+/g, ' '))}</span>` : 'Adicionar nota…', 'toggleNote()', noteStatusHTML(), 'aria-expanded="false"');
+  }
+  return `
+    <div class="card px-4 pb-4">
+      <div class="flex items-center gap-2">
+        <button onclick="toggleNote()" data-fk="note" aria-expanded="true" class="flex-1 min-h-12 flex items-center gap-3 text-left text-sm font-semibold"><span aria-hidden="true">📝</span><span class="flex-1">Nota do dia</span></button>
+        ${noteStatusHTML()}
+        <button onclick="toggleNote()" aria-label="Recolher nota" class="icon-btn -mr-3"><span class="rotate-180">${icon('down', 18)}</span></button>
+      </div>
+      <textarea id="noteIn" rows="3" maxlength="500" aria-label="Nota do dia" oninput="onNote(this.value)" onblur="flushNote()" placeholder="Como foi o dia/treino?" class="inp resize-none">${esc(S.note)}</textarea>
+    </div>`;
+}
+function toggleNote() {
+  S.noteOpen = !S.noteOpen;
+  if (!S.noteOpen) flushNote();
+  render();
+  const n = $('noteIn');
+  if (n) { n.focus(); n.setSelectionRange(n.value.length, n.value.length); }
+}
+function onNote(v) {
+  if (S.noteReady !== S.date) return;
+  S.note = v;
+  S.pending.set(S.date, v);
+  setNoteStatus('');
+  clearTimeout(S.noteTimer);
+  S.noteTimer = setTimeout(flushNote, 800);
+}
+// grava tudo o que está pendente, um salvamento por vez (cada um leva a sua própria data)
+function flushNote() {
+  clearTimeout(S.noteTimer);
+  if (!S.uid) return S.saveChain;
+  for (const date of S.pending.keys()) S.saveChain = S.saveChain.then(() => saveNote(date)).catch(e => console.warn(e));
+  return S.saveChain;
+}
+async function saveNote(date) {
+  if (!S.uid || !S.pending.has(date)) return;
+  const raw = S.pending.get(date), content = raw.trim();
+  if (date === S.noteReady && content === S.noteSaved) {
+    S.pending.delete(date);
+    if (S.noteStatus === 'error') setNoteStatus('saved');
+    return;
+  }
+  if (date === S.date) setNoteStatus('saving');
+  let error;
+  try {
+    ({ error } = await sb.from('daily_notes').upsert({ user_id: S.uid, note_date: date, content }, { onConflict: 'user_id,note_date' }));
+  } catch (e) { error = e; }
+  if (error) {
+    if (date === S.date) setNoteStatus('error');
+    return toast('Erro ao salvar a nota. Ela continua aqui; tente de novo em instantes.', true);
+  }
+  if (S.pending.get(date) === raw) S.pending.delete(date);
+  if (date === S.date) { S.noteSaved = content; if (!S.pending.has(date)) setNoteStatus('saved'); }
+}
+window.addEventListener('online', () => flushNote());
+
 async function setDate(v) {
   if (!v) return;
   if (v > today()) v = today();
+  flushNote();
   S.date = v;
-  S.note = ''; S.noteSaved = '';
+  S.note = ''; S.noteSaved = ''; S.noteOpen = false;
+  const p = loadNote();
   render();
-  await loadNote();
+  await p;
   if (S.tab === 'today') render();
 }
 function shiftDate(n) {
@@ -884,6 +2689,7 @@ async function toggleHabit(id) {
   const was = S.done.has(key);
   const before = dayPct(S.uid, date);
   was ? S.done.delete(key) : S.done.add(key);
+  if (!was) S.pop = id;
   render();
   const h0 = habitById(id);
   const { error } = await sb.from('habit_logs').upsert(
@@ -929,18 +2735,6 @@ function confetti() {
   })();
 }
 
-async function saveNote() {
-  if (S.date < START_DATE) return blockedMsg();
-  const content = S.note.trim();
-  const { error } = await sb.from('daily_notes').upsert(
-    { user_id: S.uid, note_date: S.date, content },
-    { onConflict: 'user_id,note_date' }
-  );
-  if (error) return toast('Erro ao salvar a nota.', true);
-  S.noteSaved = content;
-  toast('Nota salva ✓');
-}
-
 async function loadTasks() {
   const d = S.tdate;
   const { data, error } = await sb.from('daily_tasks').select('*').eq('user_id', S.uid).eq('task_date', d).order('created_at');
@@ -954,33 +2748,26 @@ function vTasks() {
   const ts = S.tasks;
   const dn = ts ? ts.filter(t => t.completed).length : 0;
   const row = t => `
-    <div class="card flex items-center gap-3 px-4 py-3 ${t.completed ? 'border-emerald-500/40 bg-emerald-500/5' : ''}">
-      <button onclick="toggleTask('${t.id}')" class="chk ${t.completed ? 'on' : ''}">${t.completed ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#04130D" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>' : ''}</button>
-      <span class="flex-1 break-words ${t.completed ? 'text-neutral-400 line-through decoration-neutral-600' : ''}">${esc(t.title)}</span>
-      <button onclick="deleteTask('${t.id}')" class="text-neutral-600 text-lg leading-none px-1">🗑</button>
+    <div class="card flex items-center gap-1 px-2 py-1">
+      <button onclick="toggleTask('${t.id}')" data-fk="t-${t.id}" aria-pressed="${!!t.completed}" aria-label="Concluir: ${esc(t.title)}" class="chk-hit">${chkHTML(t.completed, t.id)}</button>
+      <span class="flex-1 min-w-0 break-words py-2 ${t.completed ? 'text-muted' : ''}">${esc(t.title)}</span>
+      <button onclick="deleteTask('${t.id}')" aria-label="Excluir tarefa: ${esc(t.title)}" class="icon-btn text-lg">🗑</button>
     </div>`;
   return `
   <div class="space-y-5">
-    <div class="flex items-center justify-between gap-2">
-      <button onclick="shiftTDate(-1)" class="btn-ghost w-11 h-11 flex items-center justify-center text-lg">‹</button>
-      <div class="flex-1 text-center">
-        <div class="font-semibold capitalize">${isT ? 'Hoje' : esc(fmtDate(S.tdate))}</div>
-        <input type="date" value="${S.tdate}" onchange="setTDate(this.value)" class="bg-transparent text-xs text-neutral-500 text-center outline-none">
-      </div>
-      <button onclick="shiftTDate(1)" class="btn-ghost w-11 h-11 flex items-center justify-center text-lg">›</button>
-    </div>
+    ${dateNav(S.tdate, { shift: 'shiftTDate', set: 'setTDate' })}
 
     <form onsubmit="addTask(event)" class="flex gap-2">
-      <input id="tTitle" class="inp flex-1" placeholder="Nova tarefa do dia…" maxlength="120" autocomplete="off">
-      <button class="btn" type="submit">+</button>
+      <input id="tTitle" aria-label="Nova tarefa" class="inp flex-1" placeholder="Nova tarefa do dia…" maxlength="120" autocomplete="off">
+      <button class="btn" type="submit" aria-label="Adicionar tarefa">+</button>
     </form>
 
     <section>
-      <h2 class="text-xs uppercase tracking-wider text-neutral-500 font-semibold mb-2">📋 Tarefas ${ts && ts.length ? `· ${dn}/${ts.length}` : ''}</h2>
+      <h2 class="text-xs uppercase tracking-wider text-muted font-semibold mb-2">📋 Tarefas ${ts && ts.length ? `· ${dn}/${ts.length}` : ''}</h2>
       <div class="space-y-2">
-        ${ts === null ? '<div class="card px-4 py-4 text-sm text-neutral-500">Carregando…</div>'
+        ${ts === null ? '<div class="card px-4 py-4 text-sm text-muted">Carregando…</div>'
           : ts.length ? ts.map(row).join('')
-          : '<div class="card px-4 py-4 text-sm text-neutral-500">Nenhuma tarefa para este dia.</div>'}
+          : '<div class="card px-4 py-4 text-sm text-muted">Nenhuma tarefa para este dia.</div>'}
       </div>
     </section>
   </div>`;
@@ -1011,6 +2798,7 @@ async function toggleTask(id) {
   const t = S.tasks && S.tasks.find(x => x.id === id);
   if (!t) return;
   t.completed = !t.completed;
+  if (t.completed) S.pop = id;
   render();
   const { error } = await sb.from('daily_tasks').update({ completed: t.completed }).eq('id', id);
   if (error) { t.completed = !t.completed; render(); toast('Erro ao atualizar tarefa.', true); }
@@ -1032,13 +2820,93 @@ function openModal(m) { S.modal = m; renderModal(); }
 function closeModal() { S.modal = null; S.eg = null; renderModal(); }
 function openGoal(id) { S.eg = id || null; openModal('goal'); }
 
+const SHEET_NAMES = { manage: 'Gerenciar categorias e hábitos', goal: 'Meta', summary: 'Resumo semanal' };
+function hideSheet() {
+  const el = sheetEl;
+  if (!el) return;
+  sheetEl = null;
+  el.classList.add('closing');
+  setTimeout(() => el.remove(), 280);
+  syncLayers();
+  el.restore();
+}
+function showSheet() {
+  $('modal').innerHTML = '';
+  const restore = focusMemo();
+  const el = document.createElement('div');
+  el.className = 'sheet-ov';
+  el.restore = restore;
+  el.innerHTML = `
+    <div class="sheet-bg" onclick="closeModal()"></div>
+    <div class="sheet" role="dialog" aria-modal="true" tabindex="-1">
+      <div class="sheet-head">
+        <span class="sheet-handle" aria-hidden="true"></span>
+        <button type="button" onclick="closeModal()" aria-label="Fechar" class="icon-btn sheet-close">${icon('x', 20)}</button>
+      </div>
+      <div id="modalBody" class="sheet-body"></div>
+    </div>`;
+  $('modal').appendChild(el);
+  sheetEl = el;
+  bindDrag(el);
+  syncLayers();
+  el.querySelector('.sheet').focus({ preventScroll: true });
+}
+// arrastar para baixo fecha (pela alça/topo, ou pelo conteúdo quando ele está no começo)
+function bindDrag(ov) {
+  const sheet = ov.querySelector('.sheet'), head = ov.querySelector('.sheet-head'), body = ov.querySelector('.sheet-body'), bg = ov.querySelector('.sheet-bg');
+  const mobile = () => matchMedia('(max-width: 47.99rem)').matches;
+  let y0 = null, x0 = 0, dy = 0, hist = [], on = false;
+  const begin = (x, y) => { x0 = x; y0 = y; dy = 0; hist = [[performance.now(), y]]; };
+  const move = y => {
+    dy = Math.max(0, y - y0);
+    const now = performance.now();
+    hist.push([now, y]);
+    while (hist.length > 2 && now - hist[0][0] > 100) hist.shift();
+    sheet.classList.add('dragging');
+    sheet.style.animation = 'none';
+    sheet.style.transform = `translateY(${dy}px)`;
+    bg.style.animation = 'none';
+    bg.style.opacity = Math.max(0, 1 - dy / sheet.offsetHeight);
+  };
+  const end = cancelled => {
+    if (y0 === null) return;
+    const [t, y] = hist[0], last = hist[hist.length - 1];
+    const speed = (last[1] - y) / Math.max(1, performance.now() - t); // px/ms
+    y0 = null; on = false;
+    sheet.classList.remove('dragging');
+    if (!cancelled && dy > 10 && (dy > Math.min(140, sheet.offsetHeight * .3) || speed > .5)) { bg.style.opacity = ''; closeModal(); }
+    else { sheet.style.transform = ''; bg.style.opacity = ''; }
+  };
+  head.addEventListener('pointerdown', e => {
+    if (!mobile() || e.button || e.target.closest('button')) return;
+    head.setPointerCapture(e.pointerId);
+    begin(e.clientX, e.clientY);
+  });
+  head.addEventListener('pointermove', e => { if (y0 !== null && head.hasPointerCapture(e.pointerId)) move(e.clientY); });
+  head.addEventListener('pointerup', () => end(false));
+  head.addEventListener('pointercancel', () => end(true));
+  body.addEventListener('touchstart', e => {
+    y0 = null; on = false;
+    if (!mobile() || e.touches.length > 1 || body.scrollTop > 0 || e.target.closest('input, textarea, select')) return;
+    begin(e.touches[0].clientX, e.touches[0].clientY);
+  }, { passive: true });
+  body.addEventListener('touchmove', e => {
+    if (y0 === null) return;
+    const t = e.touches[0], ddx = t.clientX - x0, ddy = t.clientY - y0;
+    if (!on) {
+      if (Math.abs(ddx) < 6 && Math.abs(ddy) < 6) return;
+      if (ddy <= Math.abs(ddx) || !e.cancelable) { y0 = null; return; } // é rolagem, não arrasto
+      on = true;
+    }
+    e.preventDefault();
+    move(t.clientY);
+  }, { passive: false });
+  body.addEventListener('touchend', () => { if (on) end(false); else y0 = null; });
+  body.addEventListener('touchcancel', () => end(true));
+}
+
 function renderModal() {
-  const m = $('modal');
-  if (!S.modal) { m.innerHTML = ''; document.body.style.overflow = ''; return; }
-  const prevBody = $('modalBody');
-  const keepScroll = prevBody ? prevBody.scrollTop : 0;
-  const wasOpen = !!prevBody;
-  document.body.style.overflow = 'hidden';
+  if (!S.modal) return hideSheet();
   let inner = '';
   if (S.modal === 'manage') {
     const mine = S.habits.filter(h => h.user_id === S.uid);
@@ -1047,52 +2915,56 @@ function renderModal() {
     const newCat = (cats.find(c => c.id === S.mcat) || cats[0]).id;
 
     const catsHTML = S.catsOk ? `
-      <h4 class="text-xs uppercase tracking-wider text-neutral-500 font-semibold mb-2">Categorias</h4>
+      <h4 class="text-xs uppercase tracking-wider text-muted font-semibold mb-2">Categorias</h4>
       <div class="space-y-2 mb-3">
         ${cats.map((c, i) => `
-          <div class="flex items-center gap-1.5">
-            <input class="inp !w-12 !px-1 text-center" value="${esc(c.emoji)}" maxlength="4" onchange="editCat('${c.id}','emoji',this.value)">
-            <input class="inp flex-1 min-w-0" value="${esc(c.name)}" maxlength="30" onchange="editCat('${c.id}','name',this.value)">
-            <button onclick="toggleCatWorkout('${c.id}')" title="Conta como treino" class="btn-ghost text-sm !px-2 ${c.is_workout ? '!border-emerald-500' : 'opacity-40 gray'}">💪</button>
-            <button onclick="moveCat('${c.id}',-1)" class="text-neutral-500 text-sm px-1 ${i === 0 ? 'opacity-20' : ''}">▲</button>
-            <button onclick="moveCat('${c.id}',1)" class="text-neutral-500 text-sm px-1 ${i === cats.length - 1 ? 'opacity-20' : ''}">▼</button>
-            <button onclick="deleteCat('${c.id}')" class="text-neutral-600 text-lg leading-none px-1">🗑</button>
+          <div class="space-y-1 pb-2 border-b border-line">
+            <div class="flex items-center gap-1.5">
+              <input class="inp !w-12 !px-1 text-center" aria-label="Emoji da categoria ${esc(c.name)}" value="${esc(c.emoji)}" maxlength="4" onchange="editCat('${c.id}','emoji',this.value)">
+              <input class="inp flex-1 min-w-0" aria-label="Nome da categoria" value="${esc(c.name)}" maxlength="30" onchange="editCat('${c.id}','name',this.value)">
+            </div>
+            <div class="flex items-center justify-end gap-1">
+              <button onclick="toggleCatWorkout('${c.id}')" data-fk="cw-${c.id}" title="Conta como treino" aria-label="Conta como treino: ${esc(c.name)}" aria-pressed="${!!c.is_workout}" class="btn-ghost text-sm !px-2 mr-auto ${c.is_workout ? '!border-accent' : 'opacity-50 gray'}">💪</button>
+              <button onclick="moveCat('${c.id}',-1)" data-fk="up-${c.id}" aria-label="Mover ${esc(c.name)} para cima" ${i === 0 ? 'disabled' : ''} class="icon-btn text-sm">▲</button>
+              <button onclick="moveCat('${c.id}',1)" data-fk="dn-${c.id}" aria-label="Mover ${esc(c.name)} para baixo" ${i === cats.length - 1 ? 'disabled' : ''} class="icon-btn text-sm">▼</button>
+              <button onclick="deleteCat('${c.id}')" data-fk="dc-${c.id}" aria-label="Excluir categoria ${esc(c.name)}" class="icon-btn text-lg">🗑</button>
+            </div>
           </div>`).join('')}
       </div>
       <div class="flex gap-1.5 mb-1">
-        <input id="cEmoji" class="inp !w-12 !px-1 text-center" value="📌" maxlength="4">
-        <input id="cName" class="inp flex-1 min-w-0" placeholder="Nova categoria (ex: Estudos)" maxlength="30">
-        <button onclick="addCat()" class="btn">+</button>
+        <input id="cEmoji" aria-label="Emoji da nova categoria" class="inp !w-12 !px-1 text-center" value="📌" maxlength="4">
+        <input id="cName" aria-label="Nome da nova categoria" class="inp flex-1 min-w-0" placeholder="Nova categoria (ex: Estudos)" maxlength="30">
+        <button onclick="addCat()" data-fk="addc" aria-label="Criar categoria" class="btn">+</button>
       </div>
-      <p class="text-[11px] text-neutral-600 mb-5">💪 aceso = os itens da categoria contam como treino no ranking e nas conquistas.</p>`
-      : `<div class="card px-4 py-3 text-sm text-neutral-400 mb-5">Para criar e editar categorias, rode a migração SQL <code>migracao-categorias.sql</code> no Supabase e recarregue o app.</div>`;
+      <p class="text-xs text-muted mb-5">💪 aceso = os itens da categoria contam como treino no ranking e nas conquistas.</p>`
+      : `<div class="card px-4 py-3 text-sm text-secondary mb-5">Para criar e editar categorias, rode a migração SQL <code>migracao-categorias.sql</code> no Supabase e recarregue o app.</div>`;
 
     inner = `
       <h3 class="text-lg font-bold mb-4">Gerenciar</h3>
       ${catsHTML}
-      <h4 class="text-xs uppercase tracking-wider text-neutral-500 font-semibold mb-2">Hábitos e treinos</h4>
+      <h4 class="text-xs uppercase tracking-wider text-muted font-semibold mb-2">Hábitos e treinos</h4>
       <div class="flex gap-1.5 mb-4">
-        <input id="mTitle" class="inp flex-1 min-w-0" placeholder="Novo item" maxlength="60">
-        <select id="mCat" onchange="S.mcat=this.value" class="inp !w-auto !px-2 max-w-[120px]">${catOpts(newCat)}</select>
-        <button onclick="addHabit()" class="btn">+</button>
+        <input id="mTitle" aria-label="Nome do novo item" class="inp flex-1 min-w-0" placeholder="Novo item" maxlength="60">
+        <select id="mCat" aria-label="Categoria do novo item" onchange="S.mcat=this.value" class="inp !w-auto !px-2 max-w-[120px]">${catOpts(newCat)}</select>
+        <button onclick="addHabit()" data-fk="addh" aria-label="Adicionar item" class="btn">+</button>
       </div>
       <div class="space-y-3">
         ${mine.length ? mine.map(h => {
           const ds = h.days_of_week || ALL_DAYS;
           const hc = catOf({ cat: h.category_id, category: h.category });
           return `
-          <div class="space-y-1.5 pb-3 border-b border-[#1f1f1f] ${h.active ? '' : 'opacity-50'}">
-            <div class="flex items-center gap-2">
-              <input class="inp flex-1" value="${esc(h.title)}" maxlength="60" onchange="renameHabit('${h.id}', this.value)">
-              <button onclick="toggleActive('${h.id}')" class="btn-ghost text-xs !px-3">${h.active ? 'Desativar' : 'Ativar'}</button>
-              <button onclick="deleteHabit('${h.id}')" class="text-neutral-600 text-lg leading-none px-1">🗑</button>
+          <div class="space-y-1.5 pb-3 border-b border-line">
+            <div class="flex items-center gap-1.5">
+              <input class="inp flex-1 min-w-0 ${h.active ? '' : '!text-muted'}" aria-label="Nome do item" value="${esc(h.title)}" maxlength="60" onchange="renameHabit('${h.id}', this.value)">
+              <button onclick="toggleActive('${h.id}')" data-fk="ac-${h.id}" aria-label="${h.active ? 'Desativar' : 'Ativar'} ${esc(h.title)}" class="btn-ghost text-xs !px-3">${h.active ? 'Desativar' : 'Ativar'}</button>
+              <button onclick="deleteHabit('${h.id}')" data-fk="dh-${h.id}" aria-label="Excluir ${esc(h.title)}" class="icon-btn text-lg">🗑</button>
             </div>
-            <select onchange="setHabitCat('${h.id}', this.value)" class="inp !py-1.5 !text-sm">${catOpts(hc.id)}</select>
-            <div class="flex gap-1.5">
-              ${DL.map((l, i) => `<button onclick="toggleDay('${h.id}', ${i})" class="w-8 h-8 rounded-full text-xs font-bold border ${ds.includes(i) ? 'bg-emerald-500 text-black border-emerald-500' : 'bg-[#0A0A0A] text-neutral-500 border-[#262626]'}">${l}</button>`).join('')}
+            <select aria-label="Categoria de ${esc(h.title)}" data-fk="sc-${h.id}" onchange="setHabitCat('${h.id}', this.value)" class="inp">${catOpts(hc.id)}</select>
+            <div role="group" aria-label="Dias da semana de ${esc(h.title)}" class="days flex justify-between">
+              ${DL.map((l, i) => `<button onclick="toggleDay('${h.id}', ${i})" data-fk="d-${h.id}-${i}" aria-label="${DAY_NAMES[i]}" aria-pressed="${ds.includes(i)}" class="w-11 h-11 min-w-0 flex items-center justify-center"><span class="w-9 h-9 rounded-full flex items-center justify-center text-xs font-bold border ${ds.includes(i) ? 'bg-accent text-accent-ink border-accent' : 'bg-surface-2 text-muted border-line-strong'}">${l}</span></button>`).join('')}
             </div>
           </div>`;
-        }).join('') : '<p class="text-sm text-neutral-500">Nenhum item.</p>'}
+        }).join('') : '<p class="text-sm text-muted">Nenhum item.</p>'}
       </div>`;
   } else if (S.modal === 'goal') {
     const g = S.eg ? S.goals.find(x => x.id === S.eg) : null;
@@ -1100,13 +2972,13 @@ function renderModal() {
     inner = `
       <h3 class="text-lg font-bold mb-3">${g ? 'Editar meta' : 'Nova meta'}</h3>
       <div class="space-y-3">
-        <input id="gTitle" class="inp" placeholder="Título (ex: Ler livros)" maxlength="80" value="${g ? esc(g.title) : ''}">
+        <input id="gTitle" aria-label="Título da meta" class="inp" placeholder="Título (ex: Ler livros)" maxlength="80" value="${g ? esc(g.title) : ''}">
         <div class="grid grid-cols-3 gap-2">
-          <input id="gCur" class="inp" inputmode="decimal" placeholder="Atual" value="${g ? Number(g.current_value) : 0}">
-          <input id="gTarget" class="inp" inputmode="decimal" placeholder="Alvo" value="${g ? Number(g.target_value) : ''}">
-          <input id="gUnit" class="inp" placeholder="Unidade" maxlength="12" value="${g ? esc(g.unit || '') : ''}">
+          <input id="gCur" aria-label="Valor atual" class="inp" inputmode="decimal" placeholder="Atual" value="${g ? Number(g.current_value) : 0}">
+          <input id="gTarget" aria-label="Valor alvo" class="inp" inputmode="decimal" placeholder="Alvo" value="${g ? Number(g.target_value) : ''}">
+          <input id="gUnit" aria-label="Unidade" class="inp" placeholder="Unidade" maxlength="12" value="${g ? esc(g.unit || '') : ''}">
         </div>
-        <select id="gScope" class="inp">
+        <select id="gScope" aria-label="Tipo de meta" class="inp">
           <option value="me" ${sc === 'me' ? 'selected' : ''}>Minha meta</option>
           <option value="couple" ${sc === 'couple' ? 'selected' : ''}>Meta do casal</option>
         </select>
@@ -1115,14 +2987,13 @@ function renderModal() {
   } else if (S.modal === 'summary') {
     inner = summaryHTML();
   }
-  m.innerHTML = `
-    <div class="fixed inset-0 z-50 bg-black/70 flex items-end md:items-center justify-center ${wasOpen ? '' : 'fade'}" onclick="if(event.target===this)closeModal()">
-      <div id="modalBody" class="w-full md:max-w-md bg-[#141414] border border-[#262626] rounded-t-3xl md:rounded-3xl p-5 max-h-[88vh] overflow-y-auto safe-b">
-        <div class="flex justify-end -mb-6"><button onclick="closeModal()" class="text-neutral-500 text-2xl leading-none px-2">×</button></div>
-        ${inner}
-      </div>
-    </div>`;
-  if (wasOpen) { const b = $('modalBody'); if (b) b.scrollTop = keepScroll; }
+  if (!sheetEl) showSheet();
+  const body = $('modalBody'), keepScroll = body.scrollTop;
+  const a = document.activeElement, fk = a && body.contains(a) ? a.dataset.fk : null;
+  sheetEl.querySelector('.sheet').setAttribute('aria-label', SHEET_NAMES[S.modal] || 'Janela');
+  body.innerHTML = inner;
+  body.scrollTop = keepScroll;
+  if (fk) { const f = body.querySelector(`[data-fk="${fk}"]`); if (f) f.focus({ preventScroll: true }); }
 }
 
 // ----- categorias: criar / editar / reordenar / excluir -----
@@ -1194,9 +3065,9 @@ async function deleteCat(id) {
   const target = S.cats.find(x => x.id !== id && x.is_workout === c.is_workout) || S.cats.find(x => x.id !== id);
   const hs = S.habits.filter(h => h.category_id === id);
   const msg = hs.length
-    ? `Excluir "${c.name}"? Os ${hs.length} item(ns) dela serão movidos para "${target.name}".`
-    : `Excluir "${c.name}"?`;
-  if (!confirm(msg)) return;
+    ? `"${c.name}" será excluída e ${hs.length} item(ns) dela irão para "${target.name}".`
+    : `"${c.name}" será excluída.`;
+  if (!await confirmDelete('Excluir categoria?', msg)) return;
   if (hs.length) {
     const { error } = await sb.from('habits').update({ category_id: target.id, category: catKind(target) }).eq('category_id', id);
     if (error) return toast('Erro ao mover os itens.', true);
@@ -1254,7 +3125,7 @@ async function toggleActive(id) {
 }
 async function deleteHabit(id) {
   const h = habitById(id);
-  if (!h || !confirm('Excluir "' + h.title + '"? O histórico já concluído será mantido.')) return;
+  if (!h || !await confirmDelete('Excluir item?', '"' + h.title + '" será excluído. O histórico já concluído será mantido.')) return;
   for (const k of [...S.done]) {
     const [hid, dt] = k.split('|');
     if (hid === id) { S.done.delete(k); addOrphan({ user_id: S.uid, log_date: dt, title: h.title, category: h.category }); }
@@ -1305,29 +3176,29 @@ function vRank() {
   const lead = stats.find(s => s.p.id === leader);
 
   const prizeBox = stats.length < 2 ? '' : `
-    <div class="card p-4 mb-4 ${lead ? 'border-emerald-500/50 bg-emerald-500/5' : ''}">
-      <div class="text-xs uppercase tracking-wider text-neutral-500 font-semibold mb-2 text-center">🏆 Prêmio da semana · ${esc(fmtRange(ws))}</div>
+    <div class="card p-4 mb-4 ${lead ? 'border-accent/50 bg-accent/5' : ''}">
+      <div class="text-xs uppercase tracking-wider text-muted font-semibold mb-2 text-center">🏆 Prêmio da semana · ${esc(fmtRange(ws))}</div>
       <div class="flex gap-2">
-        <input id="prizeIn" class="inp flex-1" maxlength="120" placeholder="Qual é o prêmio?" value="${esc(S.prize)}">
+        <input id="prizeIn" aria-label="Prêmio da semana" class="inp flex-1" maxlength="120" placeholder="Qual é o prêmio?" value="${esc(S.prize)}">
         <button onclick="savePrize()" class="btn">Salvar</button>
       </div>
       <div class="text-sm mt-3 text-center">${lead
         ? `👑 <b>${esc(lead.p.name || 'Sem nome')}</b> está ganhando com <b>${pctTxt(lead.w)}</b> na semana`
         : 'Empate por enquanto. Ninguém está ganhando ainda.'}</div>
-      <div class="text-[11px] text-neutral-600 mt-2 text-center">A semana fecha no domingo: o vencedor é registrado no placar e o prêmio é zerado.</div>
+      <div class="text-xs text-muted mt-2 text-center">A semana fecha no domingo: o vencedor é registrado no placar e o prêmio é zerado.</div>
     </div>`;
 
   const bar = v => `<div class="pb mt-1"><div style="width:${Math.round(v * 100)}%"></div></div>`;
   const card = st => `
-    <div class="card p-4 text-center ${st.p.id === leader ? 'border-emerald-500/50' : ''}">
+    <div class="card p-4 text-center ${st.p.id === leader ? 'border-accent/50' : ''}">
       <div class="flex justify-center mb-2">${av(st.p, 64)}</div>
       <div class="font-bold truncate">${esc(st.p.name || 'Sem nome')} ${st.p.id === leader ? '👑' : ''}</div>
-      <div class="text-xs text-neutral-500 mb-3">${st.p.id === S.uid ? 'Você' : 'Parceiro(a)'}</div>
+      <div class="text-xs text-muted mb-3">${st.p.id === S.uid ? 'Você' : 'Parceiro(a)'}</div>
       <div class="text-left space-y-3">
-        <div><div class="flex justify-between text-xs text-neutral-400"><span>Esta semana</span><b class="text-emerald-400 text-base">${pctTxt(st.w)}</b></div>${bar(st.w)}</div>
-        <div><div class="flex justify-between text-xs text-neutral-400"><span>Mensal</span><b class="text-emerald-400 text-base">${pctTxt(st.m)}</b></div>${bar(st.m)}</div>
-        <div class="flex justify-between text-sm pt-1"><span class="text-neutral-400">🔥 Streak</span><b>${st.s} ${st.s === 1 ? 'dia' : 'dias'}</b></div>
-        <div class="flex justify-between text-sm"><span class="text-neutral-400">💪 Treinos (30d)</span><b>${st.t}</b></div>
+        <div><div class="flex justify-between text-xs text-secondary"><span>Esta semana</span><b class="text-accent-soft text-base">${pctTxt(st.w)}</b></div>${bar(st.w)}</div>
+        <div><div class="flex justify-between text-xs text-secondary"><span>Mensal</span><b class="text-accent-soft text-base">${pctTxt(st.m)}</b></div>${bar(st.m)}</div>
+        <div class="flex justify-between text-sm pt-1"><span class="text-secondary">🔥 Streak</span><b>${st.s} ${st.s === 1 ? 'dia' : 'dias'}</b></div>
+        <div class="flex justify-between text-sm"><span class="text-secondary">💪 Treinos (30d)</span><b>${st.t}</b></div>
       </div>
     </div>`;
 
@@ -1335,7 +3206,7 @@ function vRank() {
   let board = '';
   if (stats.length === 2) {
     if (!S.extrasOk) {
-      board = `<div class="card p-4 mt-4"><h3 class="font-semibold text-sm mb-1">🏆 Placar de semanas</h3><p class="text-sm text-neutral-500">Indisponível: rode a migração SQL <code>migracao-semana-conquistas.sql</code> no Supabase.</p></div>`;
+      board = `<div class="card p-4 mt-4"><h3 class="font-semibold text-sm mb-1">🏆 Placar de semanas</h3><p class="text-sm text-muted">Indisponível: rode a migração SQL <code>migracao-semana-conquistas.sql</code> no Supabase.</p></div>`;
     } else {
       const wins = {}; ps.forEach(p => wins[p.id] = 0);
       let ties = 0;
@@ -1343,23 +3214,23 @@ function vRank() {
       const hist = S.results.slice(0, 8).map(r => {
         const w = ps.find(p => p.id === r.winner_id);
         const sc = ps.map(p => (r.scores && r.scores[p.id] ? r.scores[p.id].pct : 0) + '%').join(' × ');
-        return `<button onclick="openSummary('${r.week_start}')" class="w-full flex items-center gap-2 text-sm py-2 border-t border-[#1f1f1f] text-left">
-          <span class="text-neutral-500 text-xs w-24 flex-none">${esc(fmtRange(r.week_start))}</span>
-          <span class="flex-1 truncate">${w ? '👑 ' + esc(w.name || 'Sem nome') : '🤝 Empate'}${r.prize ? ' <span class="text-neutral-500 text-xs">· 🎁 ' + esc(r.prize) + '</span>' : ''}</span>
-          <span class="text-xs text-neutral-400 flex-none">${sc}</span>
+        return `<button onclick="openSummary('${r.week_start}')" class="w-full min-h-11 flex items-center gap-2 text-sm py-2 border-t border-line text-left">
+          <span class="text-muted text-xs w-24 flex-none">${esc(fmtRange(r.week_start))}</span>
+          <span class="flex-1 truncate">${w ? '👑 ' + esc(w.name || 'Sem nome') : '🤝 Empate'}${r.prize ? ' <span class="text-muted text-xs">· 🎁 ' + esc(r.prize) + '</span>' : ''}</span>
+          <span class="text-xs text-secondary flex-none">${sc}</span>
         </button>`;
       }).join('');
       board = `
         <div class="card p-4 mt-4">
           <h3 class="font-semibold text-sm mb-3 text-center">🏆 Placar de semanas</h3>
           <div class="flex items-center justify-center gap-4">
-            <div class="flex-1 text-center min-w-0"><div class="text-xs text-neutral-400 truncate">${esc(ps[0].name || 'Você')}</div><div class="text-3xl font-bold text-emerald-400">${wins[ps[0].id]}</div></div>
-            <div class="text-neutral-600 text-xl">×</div>
-            <div class="flex-1 text-center min-w-0"><div class="text-xs text-neutral-400 truncate">${esc(ps[1].name || 'Parceiro(a)')}</div><div class="text-3xl font-bold text-emerald-400">${wins[ps[1].id]}</div></div>
+            <div class="flex-1 text-center min-w-0"><div class="text-xs text-secondary truncate">${esc(ps[0].name || 'Você')}</div><div class="text-3xl font-bold text-accent-soft">${wins[ps[0].id]}</div></div>
+            <div class="text-muted text-xl">×</div>
+            <div class="flex-1 text-center min-w-0"><div class="text-xs text-secondary truncate">${esc(ps[1].name || 'Parceiro(a)')}</div><div class="text-3xl font-bold text-accent-soft">${wins[ps[1].id]}</div></div>
           </div>
-          ${ties ? `<div class="text-xs text-neutral-500 text-center mt-1">${ties} ${ties === 1 ? 'empate' : 'empates'}</div>` : ''}
-          <div class="mt-3">${hist || '<p class="text-sm text-neutral-500 text-center">Nenhuma semana fechada ainda. A primeira fecha no próximo domingo.</p>'}</div>
-          ${hist ? '<div class="text-[11px] text-neutral-600 mt-1 text-center">Toque em uma semana para ver o resumo. Placar na ordem dos nomes acima.</div>' : ''}
+          ${ties ? `<div class="text-xs text-muted text-center mt-1">${ties} ${ties === 1 ? 'empate' : 'empates'}</div>` : ''}
+          <div class="mt-3">${hist || '<p class="text-sm text-muted text-center">Nenhuma semana fechada ainda. A primeira fecha no próximo domingo.</p>'}</div>
+          ${hist ? '<div class="text-xs text-muted mt-1 text-center">Toque em uma semana para ver o resumo. Placar na ordem dos nomes acima.</div>' : ''}
         </div>`;
     }
   }
@@ -1371,12 +3242,12 @@ function vRank() {
 
   return `
     <h1 class="text-xl font-bold mb-1">Ranking</h1>
-    <p class="text-xs text-neutral-500 mb-4">Percentual de hábitos/treinos concluídos. 👑 = maior % da semana (segunda a domingo; desempate: mensal, streak, treinos). Streak: dias seguidos com ≥ 80%.</p>
+    <p class="text-xs text-muted mb-4">Percentual de hábitos/treinos concluídos. 👑 = maior % da semana (segunda a domingo; desempate: mensal, streak, treinos). Streak: dias seguidos com ≥ 80%.</p>
     ${prizeBox}
     <div class="grid grid-cols-2 gap-3">${stats.map(card).join('')}</div>
     ${stats.length === 2 ? sumBtns : ''}
     ${board}
-    ${stats.length < 2 ? '<p class="text-sm text-neutral-500 text-center mt-6">Aguardando o segundo perfil ser criado no Supabase.</p>' : ''}`;
+    ${stats.length < 2 ? '<p class="text-sm text-muted text-center mt-6">Aguardando o segundo perfil ser criado no Supabase.</p>' : ''}`;
 }
 
 // ----------------------- ABA METAS -----------------------
@@ -1387,24 +3258,24 @@ function vGoals() {
     const cur = Number(g.current_value), tg = Number(g.target_value);
     const pct = tg > 0 ? Math.min(100, Math.round(cur / tg * 100)) : 0;
     return `
-    <div class="card p-4 ${g.completed ? 'border-emerald-500/40' : ''}">
+    <div class="card p-4 ${g.completed ? 'border-accent/40' : ''}">
       <div class="flex items-start justify-between gap-2">
         <div class="font-semibold">${g.completed ? '✅ ' : ''}${esc(g.title)}</div>
         <div class="flex items-center gap-1">
-          <button onclick="openGoal('${g.id}')" class="text-neutral-500 text-base leading-none px-1">✏️</button>
-          <button onclick="deleteGoal('${g.id}')" class="text-neutral-600 text-lg leading-none px-1">🗑</button>
+          <button onclick="openGoal('${g.id}')" aria-label="Editar meta ${esc(g.title)}" class="icon-btn -my-2.5 text-base">✏️</button>
+          <button onclick="deleteGoal('${g.id}')" aria-label="Excluir meta ${esc(g.title)}" class="icon-btn -my-2.5 -mr-2.5 text-lg">🗑</button>
         </div>
       </div>
       <div class="pb my-3"><div style="width:${pct}%"></div></div>
       <div class="flex items-center justify-between">
-        <button onclick="setGoalValue('${g.id}')" class="text-left">
-          <span class="text-xl font-bold text-emerald-400">${cur}</span>
-          <span class="text-neutral-400"> / ${tg} ${esc(g.unit || '')}</span>
-          <span class="text-xs text-neutral-600 ml-1">${pct}%</span>
+        <button onclick="setGoalValue('${g.id}')" data-fk="gv-${g.id}" aria-label="Alterar valor de ${esc(g.title)}: ${cur} de ${tg} ${esc(g.unit || '')}" class="text-left min-h-11">
+          <span class="text-xl font-bold text-accent-soft">${cur}</span>
+          <span class="text-secondary"> / ${tg} ${esc(g.unit || '')}</span>
+          <span class="text-xs text-muted ml-1">${pct}%</span>
         </button>
         <div class="flex gap-2">
-          <button onclick="adjustGoal('${g.id}',-1)" class="btn-ghost w-10 h-10 text-lg">−</button>
-          <button onclick="adjustGoal('${g.id}',1)" class="btn w-10 h-10 !p-0 text-lg">+</button>
+          <button onclick="adjustGoal('${g.id}',-1)" data-fk="gm-${g.id}" aria-label="Diminuir 1" class="btn-ghost w-11 h-11 !p-0 text-lg">−</button>
+          <button onclick="adjustGoal('${g.id}',1)" data-fk="gp-${g.id}" aria-label="Aumentar 1" class="btn w-11 h-11 !p-0 text-lg">+</button>
         </div>
       </div>
     </div>`;
@@ -1415,14 +3286,14 @@ function vGoals() {
     const done = arr.filter(g => g.completed).length;
     return `
     <section class="mb-3">
-      <button onclick="toggleGoalSec('${key}')" class="item w-full card px-4 py-3.5 flex items-center justify-between text-left">
+      <button onclick="toggleGoalSec('${key}')" data-fk="gs-${key}" aria-expanded="${open}" class="item w-full card px-4 py-3.5 flex items-center justify-between text-left">
         <span class="font-semibold text-sm">${title}</span>
-        <span class="flex items-center gap-2 text-xs text-neutral-500">
+        <span class="flex items-center gap-2 text-xs text-muted">
           ${arr.length ? `${arr.length} ${arr.length === 1 ? 'meta' : 'metas'} · ${done} ✅` : 'vazio'}
           <span class="text-lg leading-none inline-block transition-transform ${open ? 'rotate-90' : ''}">›</span>
         </span>
       </button>
-      ${open ? `<div class="space-y-3 mt-3 fade">${arr.length ? arr.map(card).join('') : '<div class="card px-4 py-4 text-sm text-neutral-500">Nenhuma meta ainda.</div>'}</div>` : ''}
+      ${open ? `<div class="space-y-3 mt-3 fade">${arr.length ? arr.map(card).join('') : '<div class="card px-4 py-4 text-sm text-muted">Nenhuma meta ainda.</div>'}</div>` : ''}
     </section>`;
   };
   return `
@@ -1432,7 +3303,7 @@ function vGoals() {
     </div>
     ${sec('couple', '💑 Metas do Casal', shared)}
     ${sec('mine', '🎯 Minhas Metas', mine)}
-    <p class="text-xs text-neutral-600 mt-4">Dica: toque no valor para digitar um número exato.</p>`;
+    <p class="text-xs text-muted mt-4">Dica: toque no valor para digitar um número exato.</p>`;
 }
 function toggleGoalSec(k) { S.gopen[k] = !S.gopen[k]; render(); }
 
@@ -1451,14 +3322,13 @@ function adjustGoal(id, d) {
   const g = S.goals.find(x => x.id === id);
   if (g) updateGoal(g, Number(g.current_value) + d);
 }
-function setGoalValue(id) {
+async function setGoalValue(id) {
   if (locked()) return blockedMsg();
   const g = S.goals.find(x => x.id === id);
   if (!g) return;
-  const v = prompt('Valor atual de "' + g.title + '":', g.current_value);
-  if (v === null) return;
-  const n = parseFloat(String(v).replace(',', '.'));
-  if (!isNaN(n)) updateGoal(g, n);
+  const n = await openDialog({ title: g.title, message: `Alvo: ${Number(g.target_value)} ${g.unit || ''}`.trim(), ok: 'Salvar', number: Number(g.current_value) });
+  const cur = S.goals.find(x => x.id === id);
+  if (n !== null && cur) updateGoal(cur, n);
 }
 async function saveGoal() {
   const title = $('gTitle').value.trim();
@@ -1486,7 +3356,8 @@ async function saveGoal() {
   if (row.completed) checkAchievements();
 }
 async function deleteGoal(id) {
-  if (!confirm('Excluir esta meta?')) return;
+  const goal = S.goals.find(g => g.id === id);
+  if (!goal || !await confirmDelete('Excluir meta?', '"' + goal.title + '" será excluída.')) return;
   const idx = S.goals.findIndex(g => g.id === id);
   if (idx < 0) return;
   const [g] = S.goals.splice(idx, 1);
@@ -1500,11 +3371,11 @@ function vProfile() {
   const p = viewProfile();
   const isMe = S.pv === 'me';
   const toggle = `
-    <div class="flex p-1 bg-[#141414] border border-[#262626] rounded-2xl mb-5">
-      <button onclick="setPv('me')" class="flex-1 py-2 rounded-xl text-sm font-semibold ${isMe ? 'bg-emerald-500 text-black' : 'text-neutral-400'}">Meu Perfil</button>
-      <button onclick="setPv('partner')" class="flex-1 py-2 rounded-xl text-sm font-semibold ${!isMe ? 'bg-emerald-500 text-black' : 'text-neutral-400'}">Perfil do Parceiro</button>
+    <div class="flex p-1 bg-surface border border-line-strong rounded-2xl mb-5">
+      <button onclick="setPv('me')" data-fk="pv-me" aria-pressed="${isMe}" class="flex-1 min-h-11 rounded-xl text-sm font-semibold ${isMe ? 'bg-accent text-accent-ink' : 'text-secondary'}">Meu Perfil</button>
+      <button onclick="setPv('partner')" data-fk="pv-pt" aria-pressed="${!isMe}" class="flex-1 min-h-11 rounded-xl text-sm font-semibold ${!isMe ? 'bg-accent text-accent-ink' : 'text-secondary'}">Perfil do Parceiro</button>
     </div>`;
-  if (!p) return toggle + '<p class="text-sm text-neutral-500 text-center mt-8">O perfil do parceiro ainda não existe.</p>';
+  if (!p) return toggle + '<p class="text-sm text-muted text-center mt-8">O perfil do parceiro ainda não existe.</p>';
 
   const b = bmi(p);
   const px = (S.px && S.px.uid === p.id) ? S.px : null;
@@ -1513,7 +3384,7 @@ function vProfile() {
   const head = `
     <div class="card p-5 text-center mb-4">
       <div class="flex justify-center mb-3 relative">
-        ${isMe ? `<label class="cursor-pointer relative">${av(p, 96)}<span class="absolute bottom-0 right-0 bg-emerald-500 text-black rounded-full w-8 h-8 flex items-center justify-center text-sm">📷</span><input type="file" accept="image/*" class="hidden" onchange="uploadAvatar(this)"></label>` : av(p, 96)}
+        ${isMe ? `<label class="avatar-pick cursor-pointer relative">${av(p, 96)}<span aria-hidden="true" class="absolute bottom-0 right-0 bg-accent text-accent-ink rounded-full w-11 h-11 -mr-2 -mb-1 flex items-center justify-center text-base">📷</span><input type="file" accept="image/*" aria-label="Trocar foto do perfil" class="sr-only" onchange="uploadAvatar(this)"></label>` : av(p, 96)}
       </div>
       <div class="text-xl font-bold">${esc(p.name || 'Sem nome')}</div>
       ${!isMe ? `<button id="nudgeBtn" onclick="sendNudge()" ${cooling ? 'disabled' : ''} class="btn w-full mt-4 !py-3 text-base">${cooling ? nudgeLabel() : 'Mandar Incentivo 🔥'}</button>` : ''}
@@ -1521,10 +3392,10 @@ function vProfile() {
 
   const info = `
     <div class="grid grid-cols-2 gap-3 mb-4">
-      <div class="card p-4"><div class="text-xs text-neutral-500">Peso</div><div class="text-xl font-bold">${p.weight ? p.weight + ' kg' : '—'}</div></div>
-      <div class="card p-4"><div class="text-xs text-neutral-500">Altura</div><div class="text-xl font-bold">${p.height ? p.height + ' cm' : '—'}</div></div>
-      <div class="card p-4"><div class="text-xs text-neutral-500">IMC</div><div class="text-xl font-bold">${b ? b.toFixed(1) : '—'}</div><div class="text-xs text-neutral-500">${b ? bmiLabel(b) : ''}</div></div>
-      <div class="card p-4"><div class="text-xs text-neutral-500">Constância geral</div><div class="text-xl font-bold text-emerald-400">${pctTxt(overallPct(p.id))}</div><div class="text-xs text-neutral-500">💪 ${workouts(p.id, 0)} treinos</div></div>
+      <div class="card p-4"><div class="text-xs text-muted">Peso</div><div class="text-xl font-bold">${p.weight ? p.weight + ' kg' : '—'}</div></div>
+      <div class="card p-4"><div class="text-xs text-muted">Altura</div><div class="text-xl font-bold">${p.height ? p.height + ' cm' : '—'}</div></div>
+      <div class="card p-4"><div class="text-xs text-muted">IMC</div><div class="text-xl font-bold">${b ? b.toFixed(1) : '—'}</div><div class="text-xs text-muted">${b ? bmiLabel(b) : ''}</div></div>
+      <div class="card p-4"><div class="text-xs text-muted">Constância geral</div><div class="text-xl font-bold text-accent-soft">${pctTxt(overallPct(p.id))}</div><div class="text-xs text-muted">💪 ${workouts(p.id, 0)} treinos</div></div>
     </div>`;
 
   // heatmap 30 dias
@@ -1532,29 +3403,29 @@ function vProfile() {
   for (let i = 29; i >= 0; i--) {
     const d = addDays(today(), -i);
     const v = dayPct(p.id, d);
-    const bg = v <= 0 ? '#1f1f1f' : `rgba(16,185,129,${(0.2 + 0.8 * v).toFixed(2)})`;
+    const bg = v <= 0 ? 'var(--surface-2)' : `rgba(16,185,129,${(0.2 + 0.8 * v).toFixed(2)})`;
     cells += `<div title="${fmtShort(d)} — ${pctTxt(v)}" style="background:${bg}" class="aspect-square rounded-md ${i === 0 ? 'ring-1 ring-white/40' : ''}"></div>`;
   }
   const heat = `
     <div class="card p-4 mb-4">
       <div class="flex justify-between items-center mb-3"><h3 class="font-semibold text-sm">Heatmap · 30 dias</h3>
-        <div class="flex items-center gap-1 text-[10px] text-neutral-500">menos
-          ${[0, .25, .5, .75, 1].map(v => `<span style="background:${v === 0 ? '#1f1f1f' : `rgba(16,185,129,${0.2 + 0.8 * v})`}" class="w-3 h-3 rounded-sm inline-block"></span>`).join('')} mais</div></div>
-      <div class="grid grid-cols-10 gap-1.5">${cells}</div>
+        <div class="flex items-center gap-1 text-xs text-muted">menos
+          ${[0, .25, .5, .75, 1].map(v => `<span style="background:${v === 0 ? 'var(--surface-2)' : `rgba(16,185,129,${0.2 + 0.8 * v})`}" class="w-3 h-3 rounded-xs inline-block"></span>`).join('')} mais</div></div>
+      <div role="img" aria-label="Mapa de constância dos últimos 30 dias. Hoje: ${pctTxt(dayPct(p.id, today()))}" class="grid grid-cols-10 gap-1.5">${cells}</div>
     </div>`;
 
   const note = `
     <div class="card p-4 mb-4">
       <h3 class="font-semibold text-sm mb-3">📝 Notas recentes${isMe ? '' : ' do parceiro'}</h3>
       ${px && px.notes.length ? `
-        <div class="relative pl-4 border-l border-[#262626] space-y-4 ml-1">
+        <div class="relative pl-4 border-l border-line-strong space-y-4 ml-1">
           ${px.notes.map(n => `
             <div class="relative">
-              <span class="absolute -left-[21px] top-1.5 w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
-              <div class="text-xs text-neutral-500 mb-0.5">${esc(fmtShort(n.note_date))}</div>
+              <span class="absolute -left-[21px] top-1.5 w-2.5 h-2.5 rounded-full bg-accent"></span>
+              <div class="text-xs text-muted mb-0.5">${esc(fmtShort(n.note_date))}</div>
               <p class="text-sm whitespace-pre-wrap break-words">${esc(n.content)}</p>
             </div>`).join('')}
-        </div>` : '<p class="text-sm text-neutral-500">Nenhuma nota registrada.</p>'}
+        </div>` : '<p class="text-sm text-muted">Nenhuma nota registrada.</p>'}
     </div>`;
 
   const weight = `
@@ -1566,24 +3437,24 @@ function vProfile() {
   const edit = isMe ? `
     <div class="card p-4 mb-4 space-y-3">
       <h3 class="font-semibold text-sm">Editar perfil</h3>
-      <input id="pName" class="inp" placeholder="Nome" value="${esc(p.name || '')}" maxlength="40">
+      <input id="pName" aria-label="Nome" class="inp" placeholder="Nome" value="${esc(p.name || '')}" maxlength="40">
       <div class="grid grid-cols-2 gap-2">
-        <input id="pWeight" class="inp" inputmode="decimal" placeholder="Peso (kg)" value="${p.weight ?? ''}">
-        <input id="pHeight" class="inp" inputmode="decimal" placeholder="Altura (cm)" value="${p.height ?? ''}">
+        <input id="pWeight" aria-label="Peso em quilos" class="inp" inputmode="decimal" placeholder="Peso (kg)" value="${p.weight ?? ''}">
+        <input id="pHeight" aria-label="Altura em centímetros" class="inp" inputmode="decimal" placeholder="Altura (cm)" value="${p.height ?? ''}">
       </div>
       <button onclick="saveProfile()" class="btn w-full">Salvar</button>
     </div>
-    <button onclick="logout()" class="btn-ghost w-full !text-red-400">Sair</button>` : '';
+    <button onclick="logout()" class="btn-ghost w-full !text-danger-soft">Sair</button>` : '';
 
   return toggle + head + info + achSection(p, isMe) + heat + note + weight + edit;
 }
 
 function weightChart(ws) {
-  if (!ws) return '<p class="text-sm text-neutral-500">Carregando…</p>';
-  if (!ws.length) return '<p class="text-sm text-neutral-500">Sem registros de peso ainda.</p>';
-  const list = ws.slice(-5).reverse().map(w => `<div class="flex justify-between text-sm py-1.5 border-t border-[#1f1f1f]"><span class="text-neutral-400">${fmtShort(w.logged_at)}</span><b>${Number(w.weight)} kg</b></div>`).join('');
-  if (ws.length < 2) return `<p class="text-sm text-neutral-500 mb-2">Registre outro peso para ver o gráfico.</p>${list}`;
-  const W = 320, H = 140, pl = 30, pr = 12, pt = 12, pb = 22;
+  if (!ws) return '<p class="text-sm text-muted">Carregando…</p>';
+  if (!ws.length) return '<p class="text-sm text-muted">Sem registros de peso ainda.</p>';
+  const list = ws.slice(-5).reverse().map(w => `<div class="flex justify-between text-sm py-1.5 border-t border-line"><span class="text-secondary">${fmtShort(w.logged_at)}</span><b>${Number(w.weight)} kg</b></div>`).join('');
+  if (ws.length < 2) return `<p class="text-sm text-muted mb-2">Registre outro peso para ver o gráfico.</p>${list}`;
+  const W = 320, H = 150, pl = 40, pr = 12, pt = 12, pb = 26;
   const vals = ws.map(w => Number(w.weight));
   let mn = Math.min(...vals), mx = Math.max(...vals);
   if (mn === mx) { mn -= 1; mx += 1; }
@@ -1591,16 +3462,16 @@ function weightChart(ws) {
   const y = v => pt + (H - pt - pb) * (1 - (v - mn) / (mx - mn));
   const pts = ws.map((w, i) => `${x(i).toFixed(1)},${y(Number(w.weight)).toFixed(1)}`).join(' ');
   const area = `${x(0).toFixed(1)},${H - pb} ${pts} ${x(ws.length - 1).toFixed(1)},${H - pb}`;
-  const dots = ws.map((w, i) => `<circle cx="${x(i).toFixed(1)}" cy="${y(Number(w.weight)).toFixed(1)}" r="3" fill="#10B981"><title>${fmtShort(w.logged_at)}: ${Number(w.weight)} kg</title></circle>`).join('');
+  const dots = ws.map((w, i) => `<circle cx="${x(i).toFixed(1)}" cy="${y(Number(w.weight)).toFixed(1)}" r="3" style="fill:var(--accent)"><title>${fmtShort(w.logged_at)}: ${Number(w.weight)} kg</title></circle>`).join('');
   return `
-    <svg viewBox="0 0 ${W} ${H}" class="w-full mb-2">
-      <polygon points="${area}" fill="rgba(16,185,129,.12)"/>
-      <polyline points="${pts}" fill="none" stroke="#10B981" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Gráfico da evolução do peso" class="w-full mb-2">
+      <polygon points="${area}" style="fill:rgba(16,185,129,.12)"/>
+      <polyline points="${pts}" fill="none" style="stroke:var(--accent)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
       ${dots}
-      <text x="${pl - 4}" y="${y(mx) + 3}" text-anchor="end" font-size="9" fill="#737373">${round2(mx)}</text>
-      <text x="${pl - 4}" y="${y(mn) + 3}" text-anchor="end" font-size="9" fill="#737373">${round2(mn)}</text>
-      <text x="${pl}" y="${H - 6}" font-size="9" fill="#737373">${fmtShort(ws[0].logged_at)}</text>
-      <text x="${W - pr}" y="${H - 6}" text-anchor="end" font-size="9" fill="#737373">${fmtShort(ws[ws.length - 1].logged_at)}</text>
+      <text x="${pl - 4}" y="${y(mx) + 3}" text-anchor="end" font-size="13" style="fill:var(--text-muted)">${round2(mx)}</text>
+      <text x="${pl - 4}" y="${y(mn) + 3}" text-anchor="end" font-size="13" style="fill:var(--text-muted)">${round2(mn)}</text>
+      <text x="${pl}" y="${H - 6}" font-size="13" style="fill:var(--text-muted)">${fmtShort(ws[0].logged_at)}</text>
+      <text x="${W - pr}" y="${H - 6}" text-anchor="end" font-size="13" style="fill:var(--text-muted)">${fmtShort(ws[ws.length - 1].logged_at)}</text>
     </svg>${list}`;
 }
 
@@ -1687,6 +3558,7 @@ setInterval(() => {
 }, 1000);
 
 async function logout() {
+  await flushNote();
   await sb.auth.signOut();
 }
 
@@ -1696,10 +3568,10 @@ function tickLock() {
   if (!locked()) { if (el.innerHTML) { el.innerHTML = ''; if (S.uid) render(); } return; }
   const s = Math.max(0, Math.floor((START_TS - Date.now()) / 1000));
   const d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), sec = s % 60;
-  const box = (v, l) => `<div class="flex-1 bg-[#0f0f0f] rounded-xl py-2"><div class="text-xl font-bold text-emerald-400 tabular-nums">${pad(v)}</div><div class="text-[10px] text-neutral-500">${l}</div></div>`;
+  const box = (v, l) => `<div class="flex-1 bg-surface-2 rounded-xl py-2"><div class="text-xl font-bold text-accent-soft tabular-nums">${pad(v)}</div><div class="text-xs text-muted">${l}</div></div>`;
   el.innerHTML = `<div class="card p-4 mb-4 border-amber-500/40 bg-amber-500/5 text-center">
     <div class="text-sm font-semibold mb-1">🔒 O projeto começa em 01/12</div>
-    <div class="text-xs text-neutral-400 mb-3">Configure hábitos, treinos e metas. Marcar e registrar liberam no início.</div>
+    <div class="text-xs text-secondary mb-3">Configure hábitos, treinos e metas. Marcar e registrar liberam no início.</div>
     <div class="flex gap-2">${box(d, 'dias')}${box(h, 'horas')}${box(m, 'min')}${box(sec, 'seg')}</div></div>`;
 }
 setInterval(tickLock, 1000);
