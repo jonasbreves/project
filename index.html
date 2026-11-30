@@ -677,7 +677,8 @@ const S = {
   gopen: {},
   // semana real / resumo / conquistas
   results: [], ach: [], astats: null, sw: null,
-  extrasOk: false, achBusy: false, settledFor: null
+  extrasOk: false, achBusy: false, settledFor: null,
+  notes: [], sent: [], wcount: 0, xi: null
 };
 try { S.cool = Number(localStorage.getItem('nudge_cool') || 0); } catch (e) {}
 
@@ -1028,14 +1029,20 @@ function pickWinner(scores) {
 }
 
 async function loadExtras() {
-  const [r, a] = await Promise.all([
+  const [r, a, n, sn, wl] = await Promise.all([
     sb.from('weekly_results').select('*').order('week_start', { ascending: false }),
-    sb.from('achievements').select('*')
+    sb.from('achievements').select('*'),
+    sb.from('daily_notes').select('note_date,content').eq('user_id', S.uid).neq('content', ''),
+    sb.from('nudges').select('id,created_at').eq('sender_id', S.uid),
+    sb.from('weight_logs').select('id', { count: 'exact', head: true }).eq('user_id', S.uid)
   ]);
   S.extrasOk = !r.error && !a.error;
   if (!S.extrasOk) console.warn('Tabelas weekly_results/achievements indisponíveis. Rode a migração SQL.', r.error || a.error);
   S.results = r.data || [];
   S.ach = a.data || [];
+  S.notes = n.data || [];
+  S.sent = sn.data || [];
+  S.wcount = wl.count || 0;
 }
 
 // Fecha semanas passadas que ainda não têm resultado registrado.
@@ -1229,32 +1236,121 @@ const ACH = [
   { k: 'perfect_month', e: '🥇', t: 'Mês perfeito',         d: 'Feche um mês com média ≥ 90%',            f: s => [s.goldMonths, 1] },
   { k: 'week_win',      e: '🏆', t: 'Campeão da semana',    d: 'Vença uma semana do ranking',             f: s => [s.wins, 1] },
   { k: 'wins_5',        e: '🎖️', t: 'Pentacampeão',         d: 'Vença 5 semanas do ranking',              f: s => [s.wins, 5] },
-  { k: 'goal_done',     e: '🎯', t: 'Meta batida',          d: 'Complete uma meta',                       f: s => [s.goalsDone, 1] }
+  { k: 'goal_done',     e: '🎯', t: 'Meta batida',          d: 'Complete uma meta',                       f: s => [s.goalsDone, 1] },
+    // 💑 Casal & Interação
+  { g: 'Casal & Interação', k: 'sync_day',     e: '💑', t: 'Sintonia Fina',     d: 'Os dois com 100% no mesmo dia',            f: s => [s.sync, 1] },
+  { g: 'Casal & Interação', k: 'couple_week',  e: '👫', t: 'Semana do Casal',   d: 'Os dois fecham a semana com média ≥ 80%',  f: s => [s.coupleWeeks, 1] },
+  { g: 'Casal & Interação', k: 'nudges_10',    e: '📣', t: 'Incentivador',      d: 'Mande 10 incentivos',                      f: s => [s.nudgesSent, 10] },
+  { g: 'Casal & Interação', k: 'nudges_50',    e: '🥰', t: 'Maior Fã',          d: 'Mande 50 incentivos',                      f: s => [s.nudgesSent, 50] },
+  { g: 'Casal & Interação', k: 'saved_day',    e: '🦸', t: 'Salvou o Dia',      d: 'Parceiro fecha 100% no dia do seu incentivo', f: s => [s.saved, 1] },
+  { g: 'Casal & Interação', k: 'shared_goal',  e: '🌠', t: 'Sonho a Dois',      d: 'Conclua a 1ª meta do casal',               f: s => [s.sharedDone, 1] },
+  { g: 'Casal & Interação', k: 'shared_5',     e: '🏰', t: 'Império a Dois',    d: 'Conclua 5 metas do casal',                 f: s => [s.sharedDone, 5] },
+  { g: 'Casal & Interação', k: 'tie_week',     e: '⚖️', t: 'Equilíbrio Total',  d: 'Empate uma semana no ranking',             f: s => [s.ties, 1] },
+  // 📝 Reflexão & Notas
+  { g: 'Reflexão & Notas', k: 'first_note',    e: '📓', t: 'Diário Aberto',     d: 'Escreva sua primeira nota',                f: s => [s.notes, 1] },
+  { g: 'Reflexão & Notas', k: 'notes_streak7', e: '✍️', t: 'Cronista',          d: 'Notas em 7 dias seguidos',                 f: s => [s.noteRun, 7] },
+  { g: 'Reflexão & Notas', k: 'notes_30',      e: '📚', t: 'Escritor',          d: '30 notas escritas',                        f: s => [s.notes, 30] },
+  { g: 'Reflexão & Notas', k: 'self_aware',    e: '🧘', t: 'Autoconhecimento',  d: 'Nota em um dia com constância < 50%',      f: s => [s.selfAware, 1] },
+  // 🌅 Estilo de Vida & Turnos
+  { g: 'Estilo de Vida & Turnos', k: 'early_bird',     e: '🌅', t: 'Clube das 6h',   d: 'Conclua um item antes das 7h',          f: s => [0, 1] },
+  { g: 'Estilo de Vida & Turnos', k: 'owl',            e: '🦉', t: 'Coruja',         d: 'Conclua um item depois das 22h',        f: s => [0, 1] },
+  { g: 'Estilo de Vida & Turnos', k: 'monday_perfect', e: '🚀', t: 'Começo Turbo',   d: '100% em uma segunda-feira',             f: s => [s.monday, 1] },
+  { g: 'Estilo de Vida & Turnos', k: 'weekend_shield', e: '🛡️', t: 'Fim de Semana Blindado', d: 'Sábado e domingo com 100%',     f: s => [s.weekend, 1] },
+  { g: 'Estilo de Vida & Turnos', k: 'phoenix',        e: '🦅', t: 'Fênix',          d: 'Dia 100% logo após um dia < 50%',       f: s => [s.phoenix, 1] },
+  // 📊 Evolução & Organização
+  { g: 'Evolução & Organização', k: 'weigh_5',   e: '📈', t: 'No Controle',          d: 'Registre o peso 5 vezes',            f: s => [s.weighs, 5] },
+  { g: 'Evolução & Organização', k: 'architect', e: '📐', t: 'Arquiteto da Rotina',  d: 'Crie sua 1ª categoria personalizada', f: s => [s.customCat, 1] },
+  { g: 'Evolução & Organização', k: 'sharp_5',   e: '🏹', t: 'Atirador de Elite',    d: 'Bata 5 metas pessoais',              f: s => [s.personalDone, 5] },
+  { g: 'Evolução & Organização', k: 'unbeaten_3',e: '🏛️', t: 'Clássico Invicto',     d: 'Vença 3 semanas seguidas no ranking', f: s => [s.winRun, 3] }
 ];
 
+const GROUPS = [['Geral', '🏅'], ['Casal & Interação', '💑'], ['Reflexão & Notas', '📝'], ['Estilo de Vida & Turnos', '🌅'], ['Evolução & Organização', '📊']];
+
+// ---------- XP e nível ----------
+const xpN = n => 50 * n * (n - 1);                       // XP acumulado para ENTRAR no nível n
+const LVL_TITLES = ['Iniciante', 'Aprendiz', 'Persistente', 'Dedicado', 'Focado', 'Imparável', 'Veterano', 'Mestre', 'Lenda', 'Mito'];
+function xpInfo(uid, st) {
+  st = st || achStats(uid);
+  const nAch = S.ach.filter(a => a.user_id === uid).length;
+  const xp = st.total * 10 + st.wk * 5 + st.perfectDays * 40 + st.goalsDone * 100 + st.wins * 150 + nAch * 75;
+  let lvl = 1;
+  while (xp >= xpN(lvl + 1)) lvl++;
+  const lo = xpN(lvl), hi = xpN(lvl + 1);
+  return { xp, lvl, lo, hi, frac: (xp - lo) / (hi - lo), title: LVL_TITLES[Math.min(LVL_TITLES.length - 1, Math.floor((lvl - 1) / 2))] };
+}
+const xpHTML = i => `
+  <div class="mt-4 text-left">
+    <div class="flex items-center justify-between text-xs mb-1">
+      <span class="font-semibold text-accent-soft">⚡ Nível ${i.lvl} · ${esc(i.title)}</span>
+      <span class="text-muted">${i.xp - i.lo}/${i.hi - i.lo} XP</span>
+    </div>
+    <div class="pb" role="progressbar" aria-label="Progresso para o nível ${i.lvl + 1}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(i.frac * 100)}"><div style="width:${Math.round(i.frac * 100)}%"></div></div>
+    <div class="text-xs text-muted mt-1">${i.xp} XP no total</div>
+  </div>`;
+
+const fullDay = (uid, d) => { const it = dayItems(uid, d); return it.length > 0 && it.every(i => i.done); };
+
 function achStats(uid) {
-  const t = today(), first = firstDate(uid);
+  const t = today(), first = firstDate(uid), self = uid === S.uid;
+  const pt = S.profiles.find(p => p.id !== uid);
   const st = {
     total: 0, best: 0, perfectDays: 0, perfectWeeks: 0, goldMonths: 0,
     wk: workouts(uid, 0),
     wins: S.results.filter(r => r.winner_id === uid).length,
-    goalsDone: S.goals.filter(g => g.completed && (g.user_id === uid || g.user_id === null)).length
+    goalsDone: S.goals.filter(g => g.completed && (g.user_id === uid || g.user_id === null)).length,
+    sync: 0, coupleWeeks: 0, nudgesSent: 0, saved: 0, notes: 0, noteRun: 0, selfAware: 0,
+    monday: 0, weekend: 0, phoenix: 0, weighs: 0, customCat: 0, winRun: 0,
+    sharedDone: S.goals.filter(g => g.completed && g.user_id === null).length,
+    personalDone: S.goals.filter(g => g.completed && g.user_id === uid).length,
+    ties: S.results.filter(r => !r.winner_id).length
   };
+  // sequência de semanas vencidas (semanas consecutivas)
+  let wr = 0, pw = null;
+  for (const r of [...S.results].sort((a, b) => a.week_start < b.week_start ? -1 : 1)) {
+    if (r.winner_id === uid) { wr = pw && addDays(pw, 7) === r.week_start ? wr + 1 : 1; if (wr > st.winRun) st.winRun = wr; pw = r.week_start; }
+    else { wr = 0; pw = null; }
+  }
+  // dados que só existem para o usuário logado
+  if (self) {
+    st.nudgesSent = S.sent.length;
+    st.weighs = S.wcount;
+    st.customCat = S.catsOk && S.cats.length > 2 ? 1 : 0;
+    const nd = [...new Set(S.notes.map(n => n.note_date))].sort();
+    st.notes = nd.length;
+    let r = 0, pv = null;
+    for (const x of nd) { r = pv && addDays(pv, 1) === x ? r + 1 : 1; if (r > st.noteRun) st.noteRun = r; pv = x; }
+    st.selfAware = nd.some(x => x >= START_DATE && x < t && dayItems(uid, x).length > 0 && dayPct(uid, x) < 0.5) ? 1 : 0;
+    if (pt) st.saved = new Set(S.sent.map(n => ymd(new Date(n.created_at))).filter(x => fullDay(pt.id, x))).size;
+  }
   for (const k of S.done) { const h = habitById(k.split('|')[0]); if (h && h.user_id === uid) st.total++; }
   for (const k in S.orph) if (k.startsWith(uid + '|')) st.total += S.orph[k].length;
   if (!first) return st;
   let d = first;
   const lim = addDays(t, -1500);
   if (d < lim) d = lim;
-  let run = 0, wkAll = true, wkDays = 0, mSum = 0, mDays = 0;
+  let run = 0, wkAll = true, wkDays = 0, mSum = 0, mDays = 0, prev = null;
   for (; d <= t; d = addDays(d, 1)) {
-    const p = dayPct(uid, d), items = dayItems(uid, d);
+    const items = dayItems(uid, d), p = dayPct(uid, d);
+    const full = items.length > 0 && items.every(i => i.done);
     if (dow(d) === 1) { wkAll = true; wkDays = 0; }
     wkDays++;
     if (p < 1) wkAll = false;
     if (p >= 0.8) { run++; if (run > st.best) st.best = run; } else run = 0;
-    if (items.length && items.every(i => i.done)) st.perfectDays++;
-    if (dow(d) === 0 && d < t && wkDays === 7 && wkAll) st.perfectWeeks++;
+    if (full) {
+      st.perfectDays++;
+      if (dow(d) === 1) st.monday++;
+      if (dow(d) === 0 && fullDay(uid, addDays(d, -1))) st.weekend++;
+      if (prev && prev.has && prev.p < 0.5) st.phoenix++;
+      if (self && pt && fullDay(pt.id, d)) st.sync++;
+    }
+    if (dow(d) === 0 && d < t) {
+      if (wkDays === 7 && wkAll) st.perfectWeeks++;
+      if (self && pt) {
+        const ws = addDays(d, -6);
+        if (ws >= START_DATE && rangeAvg(uid, ws, d) >= 0.8 && rangeAvg(pt.id, ws, d) >= 0.8) st.coupleWeeks++;
+      }
+    }
+    prev = { p, has: items.length > 0 };
     mSum += p; mDays++;
     const nx = addDays(d, 1);
     if (nx.slice(0, 7) !== d.slice(0, 7)) {
@@ -1265,31 +1361,42 @@ function achStats(uid) {
   return st;
 }
 
-async function checkAchievements(quiet) {
+async function checkAchievements(quiet, force = []) {
   if (S.achBusy || !S.uid || !S.extrasOk || locked()) return;
   S.achBusy = true;
+  let lvlUp = null, lvlChanged = false;
   try {
     const st = achStats(S.uid);
     S.astats = st;
     const have = new Set(S.ach.filter(a => a.user_id === S.uid).map(a => a.key));
-    const fresh = ACH.filter(a => { if (have.has(a.k)) return false; const [c, tg] = a.f(st); return c >= tg; });
-    if (!fresh.length) return;
-    const { data, error } = await sb.from('achievements')
-      .upsert(fresh.map(a => ({ user_id: S.uid, key: a.k })), { onConflict: 'user_id,key', ignoreDuplicates: true })
-      .select();
-    if (error) throw error;
-    const got = data || [];
-    S.ach = S.ach.concat(got);
-    if (got.length) {
-      if (quiet && got.length > 1) toast('🏅 ' + got.length + ' conquistas desbloqueadas!');
-      else if (got.length === 1) { const a = ACH.find(x => x.k === got[0].key); toast('🏅 Conquista: ' + a.e + ' ' + a.t); if (!quiet) confetti(); }
-      else { toast('🏅 ' + got.length + ' novas conquistas!'); if (!quiet) confetti(); }
+    const fresh = ACH.filter(a => {
+      if (have.has(a.k)) return false;
+      if (force.includes(a.k)) return true;
+      const [c, tg] = a.f(st); return c >= tg;
+    });
+    if (fresh.length) {
+      const { data, error } = await sb.from('achievements')
+        .upsert(fresh.map(a => ({ user_id: S.uid, key: a.k })), { onConflict: 'user_id,key', ignoreDuplicates: true })
+        .select();
+      if (error) throw error;
+      const got = data || [];
+      S.ach = S.ach.concat(got);
+      if (got.length) {
+        if (quiet && got.length > 1) toast('🏅 ' + got.length + ' conquistas desbloqueadas!');
+        else if (got.length === 1) { const a = ACH.find(x => x.k === got[0].key); toast('🏅 Conquista: ' + a.e + ' ' + a.t); if (!quiet) confetti(); }
+        else { toast('🏅 ' + got.length + ' novas conquistas!'); if (!quiet) confetti(); }
+      }
     }
+    const prev = S.xi ? S.xi.lvl : null;
+    S.xi = xpInfo(S.uid, st);
+    lvlChanged = prev !== S.xi.lvl;
+    if (prev !== null && S.xi.lvl > prev) lvlUp = S.xi;
   } catch (e) {
     console.warn('Conquistas:', e);
   } finally {
     S.achBusy = false;
-    if (S.tab === 'profile') render();
+    if (lvlUp && !quiet) setTimeout(() => { toast('⬆️ Nível ' + lvlUp.lvl + ' · ' + lvlUp.title + '!'); confetti(); }, 2500);
+    if (S.tab === 'profile' || (lvlChanged && S.tab === 'today')) render();
   }
 }
 
@@ -1358,7 +1465,7 @@ sb.auth.onAuthStateChange((ev, session) => {
 
 function stopApp() {
   S.uid = null; S.started = false;
-  S.results = []; S.ach = []; S.astats = null; S.extrasOk = false; S.settledFor = null;
+  S.results = []; S.ach = []; S.astats = null; S.extrasOk = false; S.settledFor = null;   S.notes = []; S.sent = []; S.wcount = 0; S.xi = null;
   S.cats = []; S.catsOk = false; S.filter = 'all'; S.gopen = {}; S.prizeEdit = false;
   clearInterval(S.poll);
   clearTimeout(S.noteTimer); S.pending.clear(); S.noteReady = null; S.modal = null; S.eg = null;
@@ -1599,7 +1706,7 @@ function vToday() {
       <div class="flex-1 min-w-0">
         <div class="text-sm text-secondary">Progresso do dia</div>
         <div class="text-xs text-muted mt-1">${dn} de ${hs.length} concluídos</div>
-        <div class="mt-3"><span class="chip ${stk ? 'chip-streak' : ''}">${icon('flame', 14)}<span class="sr-only">Sequência: </span><span>${stk} ${stk === 1 ? 'dia' : 'dias'}</span></span></div>
+                <div class="mt-3 flex flex-wrap gap-2"><span class="chip ${stk ? 'chip-streak' : ''}">${icon('flame', 14)}<span class="sr-only">Sequência: </span><span>${stk} ${stk === 1 ? 'dia' : 'dias'}</span></span>${S.xi ? `<span class="chip chip-accent">⚡ Nv ${S.xi.lvl}</span>` : ''}</div>
       </div>
     </div>
 
@@ -1746,6 +1853,9 @@ async function saveNote(date) {
     return toast('Erro ao salvar a nota. Ela continua aqui; tente de novo em instantes.', true);
   }
   if (S.pending.get(date) === raw) S.pending.delete(date);
+    S.notes = S.notes.filter(n => n.note_date !== date);
+  if (content) S.notes.push({ note_date: date, content });
+  checkAchievements();
   if (date === S.date) { S.noteSaved = content; if (!S.pending.has(date)) setNoteStatus('saved'); }
 }
 window.addEventListener('online', () => flushNote());
@@ -1790,7 +1900,11 @@ async function toggleHabit(id) {
     confetti();
     toast('Dia 100% concluído! 🎉🔥');
   }
-  if (!was) checkAchievements();
+  if (!was) {
+    const f = [];
+    if (date === today()) { const hr = new Date().getHours(); if (hr < 7) f.push('early_bird'); if (hr >= 22) f.push('owl'); }
+    checkAchievements(false, f);
+  }
 }
 
 function confetti() {
@@ -2075,10 +2189,15 @@ function renderModal() {
     const p = viewProfile();
     if (p) {
       const { items, ratio } = achItems(p, S.pv === 'me');
+            const groups = GROUPS.map(([g, em]) => ({ g, em, items: items.filter(x => (x.a.g || 'Geral') === g) })).filter(o => o.items.length);
       inner = `
         <h3 class="text-lg font-bold mb-1">🏅 Conquistas</h3>
-        <p class="text-xs text-muted mb-4">${items.filter(x => x.on).length} de ${items.length} desbloqueadas</p>
-        <div class="grid grid-cols-2 gap-2">${items.map(x => achCardHTML(x, ratio)).join('')}</div>`;
+        <p class="text-xs text-muted">${items.filter(x => x.on).length} de ${items.length} desbloqueadas</p>
+        ${xpHTML(xpInfo(p.id))}
+        <p class="text-xs text-muted mt-2">XP: +10 por item, +5 por treino, +40 dia perfeito, +100 meta, +150 semana vencida, +75 conquista.</p>
+        ${groups.map(o => `
+          <h4 class="text-xs uppercase tracking-wider text-muted font-semibold mt-6 mb-2">${o.em} ${esc(o.g)} <span class="normal-case tracking-normal">· ${o.items.filter(x => x.on).length}/${o.items.length}</span></h4>
+          <div class="grid grid-cols-2 gap-2">${o.items.map(x => achCardHTML(x, ratio)).join('')}</div>`).join('')}`;
     }
   } else if (S.modal === 'profile') {
     const p = me() || {};
@@ -2118,6 +2237,7 @@ async function addCat() {
   const { data, error } = await sb.from('categories').insert({ user_id: S.uid, name, emoji, is_workout: false, position }).select().single();
   if (error) return toast('Erro ao criar categoria.', true);
   S.cats.push(data);
+  checkAchievements(false, ['architect']);
   render(); renderModal();
   toast('Categoria criada ✓');
 }
@@ -2581,6 +2701,7 @@ function vProfile() {
           <span class="chip">💪 ${wk} ${wk === 1 ? 'treino' : 'treinos'}</span>
           <span class="chip chip-accent">${pctTxt(overallPct(p.id))} geral</span>
         </div>
+                ${xpHTML(xpInfo(p.id))}
         ${!isMe ? `<button id="nudgeBtn" onclick="sendNudge()" ${cooling ? 'disabled' : ''} class="btn w-full mt-4 !py-3 text-base">${cooling ? nudgeLabel() : 'Mandar Incentivo 🔥'}</button>` : ''}
       </div>
     </div>`;
@@ -2681,6 +2802,7 @@ async function saveProfile(e) {
   if (!locked() && !isNaN(w) && (Number(old) !== w || !hasLogs)) {
     const { error: e2 } = await sb.from('weight_logs').insert({ user_id: S.uid, weight: w, logged_at: today() });
     if (e2) toast('Perfil salvo, mas o histórico de peso falhou.', true);
+    else { S.wcount++; checkAchievements(); }
   }
   await loadPx();
   closeModal();
@@ -2735,6 +2857,8 @@ async function sendNudge() {
     return toast('Erro ao enviar incentivo.', true);
   }
   toast('Incentivo enviado 🔥');
+    S.sent.push({ id: 'l' + Date.now(), created_at: new Date().toISOString() });
+  checkAchievements();
   render();
 }
 setInterval(() => {
